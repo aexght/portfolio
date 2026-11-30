@@ -2,6 +2,8 @@
 Thumbs.db
 scratch/
 *.pdf
+*.docx
+!Resume/Sardar_Fariss_Hasan_Resume.pdf
 PORTFOLIO_AUDIT_REPORT.md
 *.log
 node_modules/

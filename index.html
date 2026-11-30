@@ -242,6 +242,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 13h18"/><path d="M12 8v12"/></svg>
             <span>Open Chest</span>
           </button>
+          <button type="button" class="cr-pill-btn cr-pill-green cr-pill-span2" onclick="openResumeFromProfile()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>View / Download Resume (PDF)</span>
+          </button>
         </div>
 
         <div class="cr-settings-footer-id">Player ID: #AEXGHT-BCA &middot; Udupi, Karnataka, India</div>
@@ -303,13 +307,73 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="12" height="14" rx="2"/><path d="M5 8v10a2 2 0 0 0 2 2h9"/></svg>
             <span>Copy Email</span>
           </button>
-          <a href="tel:+919108544028" class="cr-pill-btn cr-pill-blue cr-pill-span2">
+          <a href="tel:+919108544028" class="cr-pill-btn cr-pill-blue">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Call +91 91085 44028</span>
+          </a>
+          <a href="Resume/Sardar_Fariss_Hasan_Resume.pdf" download="Sardar_Fariss_Hasan_Resume.pdf" class="cr-pill-btn cr-pill-green" onclick="onResumeDownload()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Resume (PDF)</span>
           </a>
         </div>
 
         <div class="cr-settings-footer-id">GitHub: @aexght &middot; Udupi, Karnataka, India</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     RESUME DOSSIER MODAL (#resumeOverlay) — Clash Royale Settings Theme
+     ============================================================ -->
+<div class="resume-overlay" id="resumeOverlay" role="dialog" aria-modal="true" aria-labelledby="rsTitle" onclick="closeResumeBg(event)">
+  <div class="resume-modal cr-settings-win">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title" id="rsTitle">Resume</span>
+      <button type="button" class="cr-settings-close" aria-label="Close resume dialog" onclick="closeResume()">&#10005;</button>
+    </div>
+    <div class="cr-settings-frame" id="resumeBody">
+      <!-- Royal-Blue Glossy Banner Strip -->
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <span class="cr-settings-brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+          <div>
+            <div class="cr-settings-banner-title">Sardar Fariss Hasan</div>
+            <div class="cr-settings-banner-sub">Official Resume &middot; 1-Page PDF</div>
+          </div>
+        </div>
+        <span class="cr-settings-banner-badge">PDF</span>
+      </div>
+
+      <!-- White Spotlight Card -->
+      <div class="cr-settings-spotlight">
+        <p class="cr-spotlight-note">
+          Final Year BCA student &middot; UI/UX &amp; IT Intern at Royal Consultants &middot; Hands-on experience across AI/ML, Cybersecurity, Cloud Fundamentals, and Software Development.
+        </p>
+        <div class="cr-resume-meta-chips">
+          <span class="cr-resume-chip">1 Page</span>
+          <span class="cr-resume-chip">ATS-Friendly PDF</span>
+          <span class="cr-resume-chip">Updated 2026</span>
+          <span class="cr-resume-chip">Udupi, Karnataka</span>
+        </div>
+      </div>
+
+      <!-- Porcelain Lower Control Panel -->
+      <div class="cr-settings-panel">
+        <div class="cr-settings-grid-2">
+          <a href="Resume/Sardar_Fariss_Hasan_Resume.pdf" download="Sardar_Fariss_Hasan_Resume.pdf" class="cr-pill-btn cr-pill-green" onclick="onResumeDownload()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download PDF &#8595;</span>
+          </a>
+          <a href="Resume/Sardar_Fariss_Hasan_Resume.pdf" target="_blank" rel="noopener noreferrer" class="cr-pill-btn cr-pill-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Preview PDF &#8599;</span>
+          </a>
+        </div>
+
+        <div class="cr-settings-footer-id">File: Sardar_Fariss_Hasan_Resume.pdf &middot; Ready for Recruiters</div>
       </div>
     </div>
   </div>
@@ -468,6 +532,10 @@
     <div class="hero-actions">
       <a href="#skills" class="cr-btn hero-btn hero-btn-gold">Inspect Battle Deck</a>
       <a href="#projects" class="cr-btn hero-btn hero-btn-blue">View Battle Log</a>
+      <button type="button" class="cr-btn hero-btn hero-btn-green" onclick="openResume()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Resume</span>
+      </button>
     </div>
 
     <!-- Arena Quick-Stats Strip -->
@@ -960,8 +1028,9 @@
       <div class="divider"></div>
       <p class="section-sub">Pro Arena &middot; Industry Internship Experience</p>
 
-      <!-- Featured League Banner Card -->
-      <div class="league-banner">
+      <!-- Single Clickable Flagship Card -> Dedicated Dossier Sub-Page -->
+      <article class="league-banner league-banner-clickable">
+        <a href="internship/royal-consultants.html" class="league-card-hitarea" tabindex="-1" aria-hidden="true"></a>
         <div class="league-banner-left">
           <div class="league-logo-medallion" aria-hidden="true">
             <img src="images/logo-royal-consultants.webp" alt="Royal Consultants Logo" class="league-logo-img" loading="lazy" decoding="async"/>
@@ -969,8 +1038,8 @@
           <div class="league-banner-info">
             <div class="league-pill-row">
               <span class="status-pill status-active">Completed &middot; Certified</span>
-              <span class="league-duration-pill">Duration: 2 Months</span>
               <span class="league-rank-pill">Path of Legends</span>
+              <span class="league-duration-pill">Duration: 2 Months</span>
             </div>
             <h3 class="league-role-title">UI/UX &amp; Graphic Designer Intern</h3>
             <div class="league-org-line">
@@ -982,119 +1051,26 @@
               <span>Udupi, India / Riyadh, KSA</span>
             </div>
             <p class="league-banner-summary">
-              Contributed across live commercial web platforms, enterprise AI deployment, corporate rebranding, role-based ERP/rental dashboards, and IT support for Durar Masagh Group and Royal Consultants.
+              Delivered end-to-end UI/UX, commercial web platforms, Docker/AWS cloud workflows, role-based ERP dashboards, and a 20-year corporate rebrand across Durar Masagh Group and Royal Consultants.
             </p>
+            <div class="league-preview-chips" aria-label="Included in internship dossier">
+              <span class="league-preview-chip">3 Production Missions</span>
+              <span class="league-preview-chip">Durar AI</span>
+              <span class="league-preview-chip">Royal Consultants Web</span>
+              <span class="league-preview-chip">DMCC ERP</span>
+              <span class="league-preview-chip">20-Year Rebrand</span>
+            </div>
           </div>
         </div>
         <div class="league-banner-cta">
-          <button type="button" class="cr-btn league-cert-btn" onclick="scrollToCertificate('certRoyalCard')">
+          <a href="internship/royal-consultants.html" class="cr-btn league-dossier-btn">
+            View Full Dossier &rarr;
+          </a>
+          <button type="button" class="league-cert-subbtn" onclick="event.stopPropagation(); scrollToCertificate('certRoyalCard');">
             View Certificate &#8595;
           </button>
         </div>
-      </div>
-
-      <!-- 3 Live Commercial Mission Cards -->
-      <div class="missions-grid">
-
-        <!-- Mission 1: Durar AI -->
-        <article class="mission-card">
-          <div class="mission-head">
-            <div class="mission-badge-wrap">
-              <span class="mission-num-pill">Mission 01</span>
-              <span class="proprietary-pill">Enterprise &middot; Proprietary</span>
-            </div>
-            <h4 class="mission-title">Durar AI <span class="mission-domain">(durar.ai)</span></h4>
-            <div class="mission-subtitle">Enterprise AI Platform &middot; Full Lifecycle &amp; Cloud</div>
-          </div>
-          <p class="mission-desc">
-            Led complete UI/UX design and corporate branding; customized frontend components and auth workflows; managed version control with GitHub, containerized with Docker, deployed on AWS EC2, and configured domain/DNS/SSL via cPanel.
-          </p>
-          <div class="mission-tags">
-            <span class="tag">UI/UX</span>
-            <span class="tag">Docker</span>
-            <span class="tag">AWS EC2</span>
-            <span class="tag">cPanel</span>
-            <span class="tag">GitHub</span>
-          </div>
-        </article>
-
-        <!-- Mission 2: Royal Consultants Website -->
-        <article class="mission-card">
-          <div class="mission-head">
-            <div class="mission-badge-wrap">
-              <span class="mission-num-pill">Mission 02</span>
-              <span class="proprietary-pill">Enterprise &middot; Proprietary</span>
-            </div>
-            <h4 class="mission-title">Royal Consultants Website <span class="mission-domain">(royalconsultants.com)</span></h4>
-            <div class="mission-subtitle">First Developer &amp; UI/UX Designer &middot; Corporate Platform</div>
-          </div>
-          <p class="mission-desc">
-            Handled requirement analysis, information architecture, and responsive Base44 build; integrated Google Auth &amp; OTP login/registration, slide-in user drawer, real-time Project Tracker, Inquiry modules, and Admin CMS.
-          </p>
-          <div class="mission-tags">
-            <span class="tag">Base44</span>
-            <span class="tag">UI/UX</span>
-            <span class="tag">Google Auth &amp; OTP</span>
-            <span class="tag">Admin CMS</span>
-            <span class="tag">QA</span>
-          </div>
-        </article>
-
-        <!-- Mission 3: DMCC Contracting & Rental System -->
-        <article class="mission-card">
-          <div class="mission-head">
-            <div class="mission-badge-wrap">
-              <span class="mission-num-pill">Mission 03</span>
-              <span class="proprietary-pill">Enterprise &middot; Proprietary</span>
-            </div>
-            <h4 class="mission-title">DMCC Contracting &amp; Rental System</h4>
-            <div class="mission-subtitle">Enterprise Operations &middot; Role-Based Dashboards</div>
-          </div>
-          <p class="mission-desc">
-            Mapped contracting and equipment rental workflows across departments; designed 3-tier role-based dashboard interfaces (Administrator Dashboard, Client Portal, Supplier Portal) plus fleet/crane booking modules.
-          </p>
-          <div class="mission-tags">
-            <span class="tag">Workflow Architecture</span>
-            <span class="tag">RBAC Dashboards</span>
-            <span class="tag">Figma</span>
-            <span class="tag">UX Design</span>
-          </div>
-        </article>
-
-      </div><!-- /.missions-grid -->
-
-      <!-- Corporate Rebranding & Industry Operations Strip -->
-      <div class="league-ops-strip">
-        <div class="ops-columns">
-          <div class="ops-block">
-            <h4 class="ops-heading">Durar Masagh 20-Year Rebrand</h4>
-            <p class="ops-text">
-              Company profiles, employee IDs, NFC/business cards, email signatures, presentation decks, logo reveal mockups, and 300+ social/product creatives across Durar Masagh, Najd Scaffolding, and Asas Al-Daam.
-            </p>
-          </div>
-          <div class="ops-block">
-            <h4 class="ops-heading">Enterprise Tooling &amp; IT</h4>
-            <p class="ops-text">
-              Frappe ERP onboarding/setup, digital asset library architecture, and technical troubleshooting.
-            </p>
-          </div>
-        </div>
-        <div class="ops-tools-row">
-          <span class="ops-tools-label">Tools &amp; Infrastructure:</span>
-          <div class="ops-chips">
-            <span class="ops-chip">Figma</span>
-            <span class="ops-chip">Adobe Photoshop</span>
-            <span class="ops-chip">Adobe Illustrator</span>
-            <span class="ops-chip">Canva</span>
-            <span class="ops-chip">Base44</span>
-            <span class="ops-chip">Frappe ERP</span>
-            <span class="ops-chip">Docker</span>
-            <span class="ops-chip">AWS (EC2)</span>
-            <span class="ops-chip">cPanel</span>
-            <span class="ops-chip">GitHub</span>
-          </div>
-        </div>
-      </div>
+      </article>
 
     </div>
   </section>

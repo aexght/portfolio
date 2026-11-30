@@ -380,19 +380,22 @@ var HEADER_FIT = [
   { id: 'pHeaderTitle', max: 30, min: 13 },
   { id: 'clHeaderTitle', max: 28, min: 12 },
   { id: 'pfHeaderTitle', max: 24, min: 14 },
-  { id: 'cpTitle', max: 24, min: 14 }
+  { id: 'cpTitle', max: 24, min: 14 },
+  { id: 'rsTitle', max: 24, min: 14 }
 ];
 
 function setBodyLock() {
   var projectOverlay = document.getElementById('projectOverlay');
   var certLightbox = document.getElementById('certLightbox');
   var profileOverlay = document.getElementById('profileOverlay');
+  var resumeOverlay = document.getElementById('resumeOverlay');
   var modalOpen =
     document.getElementById('modalOverlay').classList.contains('open') ||
     document.getElementById('skillOverlay').classList.contains('open') ||
     (projectOverlay && projectOverlay.classList.contains('open')) ||
     (certLightbox && certLightbox.classList.contains('open')) ||
     (profileOverlay && profileOverlay.classList.contains('open')) ||
+    (resumeOverlay && resumeOverlay.classList.contains('open')) ||
     document.getElementById('contactPopup').classList.contains('open');
   var drawerOpen = document.getElementById('navDrawer').classList.contains('open');
 
@@ -1026,6 +1029,36 @@ function copyContactEmail(btn) {
   }
 }
 
+/* ── RESUME DOSSIER MODAL ────────────────────────────────── */
+function openResume() {
+  closeNavDrawer();
+  var overlay = document.getElementById('resumeOverlay');
+  var bodyEl = document.getElementById('resumeBody');
+  if (!overlay) return;
+  if (bodyEl) bodyEl.scrollTop = 0;
+  overlay.classList.add('open');
+  setBodyLock();
+  setTimeout(fitModalHeaders, 40);
+}
+function closeResume() {
+  var overlay = document.getElementById('resumeOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  setBodyLock();
+}
+function closeResumeBg(e) {
+  if (e.target === document.getElementById('resumeOverlay')) closeResume();
+}
+function openResumeFromProfile() {
+  closeProfile();
+  setTimeout(function () {
+    openResume();
+  }, 140);
+}
+function onResumeDownload() {
+  showDeckToast('Resume Downloading!');
+}
+
 /* ── CERTIFICATE LIGHTBOX & SCROLL JUMP ────────────────── */
 var CERTS = [
   {
@@ -1473,6 +1506,7 @@ document.addEventListener('keydown', function (e) {
     closeCertLightbox();
     closeProfile();
     closeContact();
+    closeResume();
   }
 });
 
