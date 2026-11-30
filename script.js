@@ -12,13 +12,13 @@ var DATA = [
   {
     label:       'ARENA 1 — TRAINING CAMP',
     title:       'S.M.S English Medium School',
-    sub:         'Primary & Secondary Education',
+    sub:         'High School (CBSE)',
     location:    'Brahmavar, Udupi, Karnataka',
     affiliation: 'OSC Education Society · S.M.S Group of Institutions',
-    stats:       [{ v: '75%', l: 'Score' }, { v: '2022', l: 'Year' }, { v: 'SSLC', l: 'Exam' }],
-    about:       'A respected English-medium school in Brahmavar managed by the OSC Education Society, focused on holistic academic foundations, discipline, and co-curricular growth where my journey began through SSLC.',
+    stats:       [{ v: '75%', l: 'Score' }, { v: '2022', l: 'Year' }, { v: 'CBSE', l: 'Board' }],
+    about:       'A respected English-medium school in Brahmavar managed by the OSC Education Society, focused on holistic academic foundations, discipline, and co-curricular growth where my journey began through CBSE High School.',
     website:     null,
-    tags:        ['Schooling', 'SSLC', 'Foundation', 'Beginning']
+    tags:        ['Schooling', 'CBSE', 'Foundation', 'Beginning']
   },
   {
     label:       'ARENA 4 — SERENITY PEAK',
@@ -26,7 +26,7 @@ var DATA = [
     sub:         'Pre-University Course (PUC) — Commerce (CSBA)',
     location:    'NH 66, Brahmavar, Udupi, Karnataka',
     affiliation: "Est. 1971 · Karnataka PU Board ('A' Grade)",
-    stats:       [{ v: '88.5%', l: 'Score' }, { v: '2022-2024', l: 'Period' }, { v: 'PUC', l: 'Course' }],
+    stats:       [{ v: '89%', l: 'Score' }, { v: '2022-2024', l: 'Period' }, { v: 'PUC', l: 'Course' }],
     about:       "Saint Mary's Syrian (S.M.S) Pre-University College is a long-standing institution in Brahmavar established in 1971 and accredited 'A' Grade by the Karnataka PU Board. Known across Udupi for experienced faculty and strong academic & athletic heritage—where I pursued Commerce with Computer Science (CSBA) and discovered my path toward computing.",
     website:     'https://www.smspu.com/',
     tags:        ['PUC', 'Computer Science', 'Economics', 'Business']
@@ -37,7 +37,7 @@ var DATA = [
     sub:         'Bachelor of Computer Applications (BCA)',
     location:    'Nitte, Karkala Taluk, Udupi, Karnataka',
     affiliation: "Est. 1988 · Nitte (Deemed to be University) · NAAC 'A+' Grade",
-    stats:       [{ v: '9.35', l: 'CGPA' }, { v: '2024-2027', l: 'Period' }, { v: 'BCA', l: 'Degree' }],
+    stats:       [{ v: '9.27', l: 'CGPA' }, { v: '2024-2027', l: 'Period' }, { v: 'BCA', l: 'Degree' }],
     about:       "Established in 1988 by the Nitte Education Trust and a constituent college of Nitte (Deemed to be University) since 2022. Accredited 'A+' Grade by NAAC and UGC 2(f) & 12B recognized, offering NEP-aligned BCA (Hons) with strong mentoring, research culture, and industry internship support.",
     website:     'https://nitte.edu.in/nsamfgcn/',
     tags:        ['BCA', 'Computer Science', 'AI & ML', 'Active']
