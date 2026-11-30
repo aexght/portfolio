@@ -11,6 +11,8 @@ var IMGS = ['images/campus-school.webp','images/campus-puc.webp','images/campus-
 var DATA = [
   {
     label:       'ARENA 1 — TRAINING CAMP',
+    badge:       'CBSE',
+    footerNote:  'Arena 1 · OSC Education Society',
     title:       'S.M.S English Medium School',
     sub:         'High School (CBSE)',
     location:    'Brahmavar, Udupi, Karnataka',
@@ -22,6 +24,8 @@ var DATA = [
   },
   {
     label:       'ARENA 4 — SERENITY PEAK',
+    badge:       'EST. 1971',
+    footerNote:  "Arena 4 · Karnataka PU Board ('A' Grade)",
     title:       'S.M.S Pre-University College',
     sub:         'Pre-University Course (PUC) — Commerce (CSBA)',
     location:    'NH 66, Brahmavar, Udupi, Karnataka',
@@ -33,6 +37,8 @@ var DATA = [
   },
   {
     label:       'ARENA 9 — ROYAL ARENA',
+    badge:       'BCA',
+    footerNote:  'Arena 9 · Nitte (Deemed to be University)',
     title:       'Dr. N.S.A.M First Grade College',
     sub:         'Bachelor of Computer Applications (BCA)',
     location:    'Nitte, Karkala Taluk, Udupi, Karnataka',
@@ -52,6 +58,9 @@ var DATA = [
 var SKILLS = [
   {
     name: 'UI/UX Tools', rarity: 'Evolution', elixir: 3,
+    img: 'images/deck-slot1-mk.webp',
+    subTitle: 'Evolution Card · Design Systems',
+    slotLabel: 'Slot 1 · Elixir Cost 3',
     rColor: 'linear-gradient(90deg,#3b0764,#7c3aed,#c4b5fd,#7c3aed,#3b0764)', rText: '#e9d5ff',
     desc:  'Design systems and interactive interfaces crafted with clarity, polish, and strong user flow.',
     tools: [
@@ -64,6 +73,9 @@ var SKILLS = [
   },
   {
     name: 'CAD & Design Tools', rarity: 'Evolution', elixir: 3,
+    img: 'images/deck-slot2-bbd.webp',
+    subTitle: 'Evolution Card · 3D & Drafting',
+    slotLabel: 'Slot 2 · Elixir Cost 3',
     rColor: 'linear-gradient(90deg,#4a1d96,#7c3aed,#4a1d96)', rText: '#a78bfa',
     desc:  'Precision drafting, 3D modeling, and visual design tooling.',
     tools: [
@@ -75,7 +87,10 @@ var SKILLS = [
     projects: []
   },
   {
-    name: 'Web Technologies', rarity: 'Legendary', elixir: 5,
+    name: 'Web Technologies', rarity: 'Hero', elixir: 5,
+    img: 'images/deck-slot3-hwiz.webp',
+    subTitle: 'Hero Card · Frontend Stack',
+    slotLabel: 'Slot 3 · Elixir Cost 5',
     rColor: 'linear-gradient(90deg,#92400e,#eab308,#fef08a,#eab308,#92400e)', rText: '#fff',
     desc:  'Modern frontend architectures powering responsive interfaces, structured study workflows, and fast production builds.',
     tools: [
@@ -90,6 +105,9 @@ var SKILLS = [
   },
   {
     name: 'Backend & Database', rarity: 'Champion', elixir: 4,
+    img: 'images/deck-slot4-witch.webp',
+    subTitle: 'Champion Card · APIs & Storage',
+    slotLabel: 'Slot 4 · Elixir Cost 4',
     rColor: 'linear-gradient(90deg,#92400e,#f59e0b,#fef3c7,#fbbf24,#fef3c7,#f59e0b,#92400e)', rText: '#fff',
     desc:  'Server APIs, full-text local search, structured storage layers, and automated verification suites.',
     tools: [
@@ -103,6 +121,9 @@ var SKILLS = [
   },
   {
     name: 'App & Systems Dev', rarity: 'Champion', elixir: 4,
+    img: 'images/deck-slot5-sk.webp',
+    subTitle: 'Champion Card · Cross-Platform',
+    slotLabel: 'Slot 5 · Elixir Cost 4',
     rColor: 'linear-gradient(90deg,#78350f,#f59e0b,#fde68a,#f59e0b,#78350f)', rText: '#fff',
     desc:  'Cross-boundary builds bridging Android sensors, Windows desktop automation, mobile concepts, and 2D game loops.',
     tools: [
@@ -116,6 +137,9 @@ var SKILLS = [
   },
   {
     name: 'Languages', rarity: 'Rare', elixir: 5,
+    img: 'images/deck-slot6-mini.webp',
+    subTitle: 'Rare Card · Core Languages',
+    slotLabel: 'Slot 6 · Elixir Cost 5',
     rColor: 'linear-gradient(90deg,#92400e,#f97316,#92400e)', rText: '#fff',
     desc:  'Core programming languages driving AI pipelines, desktop automation, web frontends, and database queries.',
     tools: [
@@ -130,6 +154,9 @@ var SKILLS = [
   },
   {
     name: 'Networking & InfoSec', rarity: 'Common', elixir: 4,
+    img: 'images/deck-slot7-scarmy.webp',
+    subTitle: 'Common Card · Security & Systems',
+    slotLabel: 'Slot 7 · Elixir Cost 4',
     rColor: 'linear-gradient(90deg,#334155,#64748b,#cbd5e1,#64748b,#334155)', rText: '#fff',
     desc:  'Security modeling and defensive fundamentals spanning anomaly detection, network protocols, and Linux administration.',
     tools: [
@@ -143,6 +170,9 @@ var SKILLS = [
   },
   {
     name: 'AI & ML', rarity: 'Epic', elixir: 4,
+    img: 'images/deck-slot8-princess.webp',
+    subTitle: 'Epic Card · Applied Intelligence',
+    slotLabel: 'Slot 8 · Elixir Cost 4',
     rColor: 'linear-gradient(90deg,#4a1d96,#7c3aed,#4a1d96)', rText: '#a78bfa',
     desc:  'Applied artificial intelligence spanning grounded hybrid RAG, unsupervised security ML, computer vision, and persistent agents.',
     tools: [
@@ -375,8 +405,8 @@ var PROJECT_ICONS = {
 };
 
 var HEADER_FIT = [
-  { id: 'mLabel', max: 32, min: 13 },
-  { id: 'sHeaderTitle', max: 30, min: 12 },
+  { id: 'mLabel', max: 24, min: 13 },
+  { id: 'sHeaderTitle', max: 24, min: 13 },
   { id: 'pHeaderTitle', max: 30, min: 13 },
   { id: 'clHeaderTitle', max: 28, min: 12 },
   { id: 'pfHeaderTitle', max: 24, min: 14 },
@@ -465,11 +495,14 @@ function openModal(i) {
   var mLoc = document.getElementById('mLoc');
   var mTitle = document.getElementById('mTitle');
   var mSub = document.getElementById('mSub');
+  var mBadge = document.getElementById('mBadge');
   var mAff = document.getElementById('mAffiliation');
   var mStats = document.getElementById('mStats');
   var mAbout = document.getElementById('mAbout');
   var mWebsite = document.getElementById('mWebsite');
+  var mWebDivider = document.getElementById('mWebDivider');
   var mTags = document.getElementById('mTags');
+  var mFooterId = document.getElementById('mFooterId');
   var modalBody = document.getElementById('modalBody');
 
   if (mLabel) mLabel.textContent = d.label;
@@ -480,10 +513,15 @@ function openModal(i) {
   if (mLoc) mLoc.textContent = d.location || '';
   if (mTitle) mTitle.textContent = d.title;
   if (mSub) mSub.textContent = d.sub;
+  if (mBadge) mBadge.textContent = d.badge || '';
   if (mAff) mAff.textContent = d.affiliation || '';
   if (mStats) {
-    mStats.innerHTML = d.stats.map(function (s) {
-      return '<div class="mstat"><span class="mstat-val">' + escapeHtml(s.v) + '</span><span class="mstat-lbl">' + escapeHtml(s.l) + '</span></div>';
+    mStats.innerHTML = d.stats.map(function (s, idx) {
+      var pillCls = idx === 0 ? 'cr-pill-green' : 'cr-pill-blue';
+      return '<div class="cr-settings-cell">'
+        + '<span class="cr-settings-label">' + escapeHtml(s.l) + '</span>'
+        + '<span class="cr-pill-btn ' + pillCls + ' cr-pill-static"><span>' + escapeHtml(s.v) + '</span></span>'
+        + '</div>';
     }).join('');
   }
   if (mAbout) mAbout.textContent = d.about || '';
@@ -491,9 +529,11 @@ function openModal(i) {
     if (d.website) {
       mWebsite.href = d.website;
       mWebsite.hidden = false;
+      if (mWebDivider) mWebDivider.hidden = false;
     } else {
       mWebsite.removeAttribute('href');
       mWebsite.hidden = true;
+      if (mWebDivider) mWebDivider.hidden = true;
     }
   }
   if (mTags) {
@@ -501,6 +541,7 @@ function openModal(i) {
       return '<span class="mtag">' + escapeHtml(t) + '</span>';
     }).join('');
   }
+  if (mFooterId) mFooterId.textContent = d.footerNote || d.affiliation || '';
   if (modalBody) modalBody.scrollTop = 0;
 
   document.getElementById('modalOverlay').classList.add('open');
@@ -564,29 +605,73 @@ function openSkill(i) {
   setTimeout(function () {
     var d  = SKILLS[i];
     if (!d) return;
-    document.getElementById('sHeaderTitle').textContent = d.name;
-    document.getElementById('sIcon').textContent  = d.name.slice(0, 2).toUpperCase();
-    document.getElementById('sTitle').textContent = d.name;
-    document.getElementById('sDesc').textContent  = d.desc;
-    document.getElementById('sTools').innerHTML   = d.tools.map(function (t) {
-      return '<div class="skill-tool">'
-        + '<span class="skill-tool-icon">' + t.abbr + '</span>'
-        + '<span class="skill-tool-name">' + t.name + '</span>'
-        + '<span class="skill-tool-level">' + t.level + '</span>'
-        + '</div>';
-    }).join('');
-    document.getElementById('sFooter').innerHTML  = d.tags.map(function (t) {
-      return '<span class="mtag">' + t + '</span>';
-    }).join('');
+
+    var headerEl = document.getElementById('sHeaderTitle');
+    var thumbEl = document.getElementById('sCardThumb');
+    var titleEl = document.getElementById('sTitle');
+    var subEl = document.getElementById('sSub');
+    var badgeEl = document.getElementById('sCountBadge');
+    var descEl = document.getElementById('sDesc');
+    var metaEl = document.getElementById('sMetaLine');
+    var toolsEl = document.getElementById('sTools');
+    var footerEl = document.getElementById('sFooter');
+    var footerIdEl = document.getElementById('sFooterId');
+    var bodyEl = document.getElementById('skillBody');
+
+    if (headerEl) headerEl.textContent = d.name;
+    if (thumbEl) {
+      thumbEl.src = d.img || '';
+      thumbEl.alt = d.name;
+    }
+    if (titleEl) titleEl.textContent = d.name;
+    if (subEl) subEl.textContent = d.subTitle || (d.rarity + ' Tier');
+    if (badgeEl) badgeEl.textContent = d.tools.length + (d.tools.length === 1 ? ' SKILL' : ' SKILLS');
+    if (descEl) descEl.textContent = d.desc;
+    if (metaEl) metaEl.textContent = 'Core Domain · Active Stack · ' + d.rarity + ' Tier';
+
+    function getSkillStatusClass(level) {
+      var l = String(level || '').toLowerCase();
+      if (l === 'implemented' || l === 'active' || l === 'expert') return 'is-green';
+      if (l === 'prototype' || l === 'beginner') return 'is-amber';
+      return 'is-blue';
+    }
+
+    if (toolsEl) {
+      toolsEl.innerHTML = d.tools.map(function (t, idx) {
+        var spanCls = (d.tools.length % 2 === 1 && idx === d.tools.length - 1) ? ' cr-pill-span2' : '';
+        var statusCls = getSkillStatusClass(t.level);
+        return '<div class="cr-skill-tile' + spanCls + '">'
+          + '<span class="cr-skill-abbr">' + escapeHtml(t.abbr) + '</span>'
+          + '<div class="cr-skill-tile-text">'
+          + '<span class="cr-skill-name">' + escapeHtml(t.name) + '</span>'
+          + '<span class="cr-skill-status ' + statusCls + '">' + escapeHtml(t.level) + '</span>'
+          + '</div>'
+          + '</div>';
+      }).join('');
+    }
+
+    if (footerEl) {
+      footerEl.innerHTML = d.tags.map(function (t) {
+        return '<span class="mtag">' + escapeHtml(t) + '</span>';
+      }).join('');
+    }
+    if (footerIdEl) {
+      footerIdEl.textContent = (d.slotLabel || 'Deck Slot') + ' · ' + d.rarity + ' Tier';
+    }
 
     var provenWrap = document.getElementById('sProvenWrap');
     var provenChips = document.getElementById('sProvenChips');
     if (provenWrap && provenChips) {
-      if (d.projects && d.projects.length > 0) {
-        provenChips.innerHTML = d.projects.map(function (pid) {
-          var proj = findProjectById(pid);
-          if (!proj) return '';
-          return '<button type="button" class="skill-proven-chip" onclick="openProjectFromSkill(\'' + pid + '\')">'
+      var validProjs = (d.projects || []).map(function (pid) {
+        return findProjectById(pid);
+      }).filter(Boolean);
+
+      if (validProjs.length > 0) {
+        var battleIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/></svg>';
+        provenChips.innerHTML = validProjs.map(function (proj, idx) {
+          var spanCls = (validProjs.length % 2 === 1 && idx === validProjs.length - 1) ? ' cr-pill-span2' : '';
+          return '<button type="button" class="cr-pill-btn cr-pill-blue' + spanCls + '" onclick="openProjectFromSkill(\'' + proj.id + '\')">'
+            + battleIcon
             + '<span>' + escapeHtml(proj.title) + '</span>'
             + '</button>';
         }).join('');
@@ -596,6 +681,8 @@ function openSkill(i) {
         provenWrap.hidden = true;
       }
     }
+
+    if (bodyEl) bodyEl.scrollTop = 0;
 
     document.getElementById('skillOverlay').classList.add('open');
     setBodyLock();

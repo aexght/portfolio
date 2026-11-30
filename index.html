@@ -56,15 +56,16 @@
 </div>
 
 <!-- ============================================================
-     ARENA POPUP MODAL — opens when a Trophy Road circle is clicked
+     ARENA POPUP MODAL — Clash Royale Settings Window Theme
      ============================================================ -->
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="mLabel" onclick="closeBg(event)">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="modal-label" id="mLabel"></span>
-      <button type="button" class="modal-close" aria-label="Close arena details" onclick="closeModal()">&#10005;</button>
+  <div class="modal cr-settings-win">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title" id="mLabel"></span>
+      <button type="button" class="cr-settings-close" aria-label="Close arena details" onclick="closeModal()">&#10005;</button>
     </div>
-    <div class="modal-body arena-modal-body" id="modalBody">
+    <div class="cr-settings-frame" id="modalBody">
+      <!-- Top Campus Banner Photo -->
       <div class="arena-banner">
         <img class="modal-img" id="mImg" src="" alt="Campus Arena"/>
         <div class="arena-banner-scrim"></div>
@@ -76,44 +77,84 @@
           <span id="mLoc"></span>
         </div>
       </div>
-      <div class="arena-content">
-        <div class="modal-title" id="mTitle"></div>
-        <div class="modal-subtitle" id="mSub"></div>
-        <div class="arena-affiliation" id="mAffiliation"></div>
-        <div class="modal-stats" id="mStats"></div>
-        <div class="arena-about-box">
-          <div class="arena-about-head">
-            <span class="arena-about-heading">About the Institution</span>
-            <a class="arena-web-link" id="mWebsite" href="" target="_blank" rel="noopener noreferrer" hidden>Official Website &#8599;</a>
+
+      <!-- Royal-Blue Glossy Institution Banner -->
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <div>
+            <div class="cr-settings-banner-title cr-arena-name" id="mTitle"></div>
+            <div class="cr-settings-banner-sub cr-arena-sub" id="mSub"></div>
           </div>
-          <p class="arena-about-text" id="mAbout"></p>
         </div>
-        <div class="arena-tags-wrap" id="mTags"></div>
+        <span class="cr-settings-banner-badge" id="mBadge"></span>
+      </div>
+
+      <!-- Attached Crisp White Summary Strip -->
+      <div class="cr-settings-spotlight">
+        <p class="cr-spotlight-note" id="mAbout"></p>
+        <p class="cr-spotlight-summary" id="mAffiliation"></p>
+      </div>
+
+      <!-- Ice-Blue Lower Control Panel -->
+      <div class="cr-settings-panel">
+        <div class="cr-arena-stats-grid" id="mStats"></div>
+        <div class="arena-tags-wrap cr-arena-tags-row" id="mTags"></div>
+        <div class="cr-settings-divider" id="mWebDivider"></div>
+        <a class="cr-pill-btn cr-pill-green cr-arena-web-btn" id="mWebsite" href="" target="_blank" rel="noopener noreferrer" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Official Website &#8599;</span>
+        </a>
+        <div class="cr-settings-footer-id" id="mFooterId"></div>
       </div>
     </div>
   </div>
 </div>
 
 <!-- ============================================================
-     SKILL POPUP MODAL — opens when a Skill Deck card is clicked
+     SKILL POPUP MODAL — Clash Royale Settings Window Theme
      ============================================================ -->
-<div class="skill-overlay" id="skillOverlay" onclick="closeSkillBg(event)">
-  <div class="skill-modal">
-    <div class="skill-modal-header">
-      <span class="skill-header-title" id="sHeaderTitle"></span>
-      <div class="skill-modal-close" onclick="closeSkill()">&#10005;</div>
+<div class="skill-overlay" id="skillOverlay" role="dialog" aria-modal="true" aria-labelledby="sHeaderTitle" onclick="closeSkillBg(event)">
+  <div class="skill-modal cr-settings-win">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title" id="sHeaderTitle"></span>
+      <button type="button" class="cr-settings-close" aria-label="Close skill details" onclick="closeSkill()">&#10005;</button>
     </div>
-    <div class="skill-modal-body" id="skillBody">
-      <span class="skill-modal-icon" id="sIcon"></span>
-      <div class="skill-modal-title" id="sTitle" style="font-family:var(--cr);font-size:1.1rem;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-align:center;margin-bottom:4px;"></div>
-      <div id="sDesc" style="font-size:.83rem;color:rgba(255,255,255,.6);text-align:center;margin-bottom:16px;line-height:1.65;"></div>
-      <div class="skill-tools-grid" id="sTools"></div>
-      <div class="skill-proven-wrap" id="sProvenWrap" hidden>
-        <div class="skill-proven-heading">Proven in Battles</div>
-        <div class="skill-proven-chips" id="sProvenChips"></div>
+    <div class="cr-settings-frame" id="skillBody">
+      <!-- Royal-Blue Glossy Header Band -->
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <div class="cr-settings-avatar-wrap">
+            <img id="sCardThumb" src="" alt="" class="cr-settings-avatar cr-skill-thumb"/>
+          </div>
+          <div>
+            <div class="cr-settings-banner-title" id="sTitle"></div>
+            <div class="cr-settings-banner-sub" id="sSub"></div>
+          </div>
+        </div>
+        <span class="cr-settings-banner-badge" id="sCountBadge"></span>
+      </div>
+
+      <!-- Attached Crisp White Intro Strip -->
+      <div class="cr-settings-spotlight">
+        <p class="cr-spotlight-note" id="sDesc"></p>
+        <p class="cr-spotlight-summary" id="sMetaLine"></p>
+      </div>
+
+      <!-- Ice-Blue Lower Control Panel -->
+      <div class="cr-settings-panel">
+        <div class="cr-skill-tools-grid" id="sTools"></div>
+
+        <div class="cr-skill-proven-block" id="sProvenWrap" hidden>
+          <div class="cr-settings-divider"></div>
+          <div class="cr-settings-subhead cr-proven-subhead">Proven in Battles</div>
+          <div class="cr-settings-grid-2" id="sProvenChips"></div>
+        </div>
+
+        <div class="cr-settings-divider"></div>
+        <div class="cr-skill-tags-row" id="sFooter"></div>
+        <div class="cr-settings-footer-id" id="sFooterId"></div>
       </div>
     </div>
-    <div class="skill-modal-footer" id="sFooter"></div>
   </div>
 </div>
 
@@ -470,7 +511,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
             <span class="nav-link-text-stack">
               <span class="nav-link-main">Blog</span>
-              <span class="nav-link-sub">3 Articles</span>
+              <span class="nav-link-sub">9 Articles</span>
             </span>
           </a>
           <a href="#contact" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="contact" onclick="closeNavDrawer()">
