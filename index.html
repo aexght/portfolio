@@ -159,59 +159,81 @@
 </div>
 
 <!-- ============================================================
-     PROJECT BATTLE REPORT MODAL — opens when a Battle Log card is clicked
+     PROJECT BATTLE REPORT MODAL — Clash Royale Settings Window Theme
      ============================================================ -->
 <div class="project-overlay" id="projectOverlay" role="dialog" aria-modal="true" aria-labelledby="pHeaderTitle" onclick="closeProjectBg(event)">
-  <div class="project-modal">
-    <div class="project-modal-header">
-      <span class="project-header-title" id="pHeaderTitle"></span>
-      <button type="button" class="project-modal-close" aria-label="Close project modal" onclick="closeProject()">&#10005;</button>
+  <div class="project-modal cr-settings-win">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title" id="pHeaderTitle"></span>
+      <button type="button" class="cr-settings-close" aria-label="Close project modal" onclick="closeProject()">&#10005;</button>
     </div>
-    <div class="project-modal-body" id="projectBody">
-      <div class="pm-meta-row">
-        <div class="pm-title-group">
-          <div class="pm-icon-badge" id="pIcon"></div>
-          <div class="pm-title-text">
-            <div class="modal-title pm-title" id="pTitle"></div>
-            <div class="modal-subtitle pm-subtitle" id="pSubtitle"></div>
+    <div class="cr-settings-frame" id="projectBody">
+      <!-- Royal-Blue Glossy Header Band -->
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <div class="cr-settings-avatar-wrap cr-project-emblem-wrap" id="pIcon" aria-hidden="true"></div>
+          <div>
+            <div class="cr-settings-banner-title cr-arena-name" id="pTitle"></div>
+            <div class="cr-settings-banner-sub cr-arena-sub" id="pSubtitle"></div>
           </div>
         </div>
-        <span class="status-pill pm-status-pill" id="pStatus"></span>
+        <span class="cr-project-status-pill" id="pStatus"></span>
       </div>
-      <div class="pm-crown-strip" id="pCrowns"></div>
-      <p class="pm-desc" id="pDesc"></p>
-      <div class="pm-highlights-wrap">
-        <div class="pm-highlights-heading">Key Engineering Highlights</div>
-        <ul class="pm-highlights-list" id="pHighlights"></ul>
+
+      <!-- Attached Crisp White Spotlight Card -->
+      <div class="cr-settings-spotlight">
+        <p class="cr-spotlight-note" id="pDesc"></p>
+        <div class="cr-project-crown-row" id="pCrowns"></div>
       </div>
-      <div class="pm-tags-wrap" id="pTags"></div>
+
+      <!-- Ice-Blue Lower Control Panel -->
+      <div class="cr-settings-panel">
+        <div class="cr-settings-subhead cr-proven-subhead">Key Engineering Highlights</div>
+        <div class="cr-project-highlights-list" id="pHighlights"></div>
+        <div class="cr-skill-tags-row" id="pTags"></div>
+        <div class="cr-settings-divider" id="pFooterDivider"></div>
+        <div class="cr-settings-grid-2 cr-project-actions-grid" id="pFooter"></div>
+        <div class="cr-settings-footer-id" id="pFooterId"></div>
+      </div>
     </div>
-    <div class="project-modal-footer" id="pFooter"></div>
   </div>
 </div>
 
 <!-- ============================================================
-     CERTIFICATE LIGHTBOX MODAL — opens when any cert card is clicked
+     CERTIFICATE LIGHTBOX MODAL — Clash Royale Settings Window Theme
      ============================================================ -->
 <div class="cert-lb-overlay" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="clHeaderTitle" onclick="closeCertLightboxBg(event)">
-  <div class="cert-lb-modal">
-    <div class="cert-lb-header">
-      <span class="cert-lb-header-title" id="clHeaderTitle"></span>
-      <button type="button" class="cert-lb-close" aria-label="Close certificate preview" onclick="closeCertLightbox()">&#10005;</button>
+  <div class="cert-lb-modal cr-settings-win">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title" id="clHeaderTitle"></span>
+      <button type="button" class="cr-settings-close" aria-label="Close certificate preview" onclick="closeCertLightbox()">&#10005;</button>
     </div>
-    <div class="cert-lb-body cert-unified-body" id="certLbBody">
-      <div class="cl-stage-wrap">
-        <div class="cl-img-frame">
-          <img class="cl-img" id="clImg" src="" alt=""/>
-        </div>
+    <div class="cr-settings-frame" id="certLbBody">
+      <!-- Certificate Showcase Stage -->
+      <div class="cr-cert-stage">
+        <img class="cl-img" id="clImg" src="" alt=""/>
       </div>
-      <div class="cl-details-box">
-        <div class="cl-platform" id="clPlatform"></div>
-        <div class="modal-title cl-title" id="clTitle"></div>
-        <div class="cl-meta-row" id="clMeta"></div>
-        <div class="cl-badge-row">
-          <span class="pm-local-badge cl-verified-pill">Verified Credential</span>
+
+      <!-- Royal-Blue Glossy Banner -->
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <div>
+            <div class="cr-settings-banner-title cr-arena-name" id="clTitle"></div>
+            <div class="cr-settings-banner-sub cr-arena-sub" id="clPlatform"></div>
+          </div>
         </div>
+        <span class="cr-settings-banner-badge" id="clBadge"></span>
+      </div>
+
+      <!-- Ice-Blue Lower Control Panel -->
+      <div class="cr-settings-panel">
+        <div class="cr-cert-meta-grid" id="clMeta"></div>
+        <div class="cr-settings-divider" id="clCtaDivider"></div>
+        <a class="cr-pill-btn cr-pill-green cr-arena-web-btn" id="clFullLink" href="" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>View Full Certificate &#8599;</span>
+        </a>
+        <div class="cr-settings-footer-id" id="clFooterId"></div>
       </div>
     </div>
   </div>
@@ -439,8 +461,8 @@
         <span class="nav-tag">Final Year BCA</span>
       </span>
     </button>
-    <button class="burger-btn" type="button" aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false" onclick="toggleNavDrawer()">
-      <img src="images/btn-menu.webp" alt="Open menu" class="nav-burger-img"/>
+    <button class="burger-btn" type="button" aria-label="Open menu" aria-controls="navDrawer" aria-expanded="false" onclick="toggleNavDrawer()">
+      <img src="images/btnmenu-Photoroom.png" alt="" aria-hidden="true" class="nav-burger-img"/>
     </button>
   </nav>
   <aside class="nav-drawer cr-settings-win" id="navDrawer" aria-hidden="true">
@@ -914,6 +936,23 @@
       <div class="divider"></div>
       <p class="section-sub">Click an arena to explore the stage</p>
 
+      <!-- Shared SVG Gradients for Trophy Road Hexagonal Ribbons & Gold Trophies -->
+      <svg class="sr-only-svg" aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+        <defs>
+          <linearGradient id="trophyRibbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#35a4ee"/>
+            <stop offset="48%" stop-color="#2082cc"/>
+            <stop offset="52%" stop-color="#196fb6"/>
+            <stop offset="100%" stop-color="#2286d4"/>
+          </linearGradient>
+          <linearGradient id="trophyCupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff4b0"/>
+            <stop offset="45%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#ca8a04"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
       <div class="trophy-road">
         <!-- Continuous vertical gold line running through all stops -->
         <div class="trophy-road-line"></div>
@@ -922,18 +961,75 @@
         <div class="road-stop" role="button" tabindex="0" aria-label="Arena 1: Training Camp — S.M.S English Medium School" onclick="openModal(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(0);}">
           <span class="road-stop-badge">Arena 1 &middot; Training Camp</span>
           <img class="arena-thumb" src="images/arena-1.webp" alt="Arena 1 — Training Camp" loading="lazy" decoding="async"/>
+          <h3 class="trophy-inst-title">S.M.S English Medium School</h3>
+          <div class="trophy-ribbon">
+            <svg class="trophy-ribbon-bg" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="18,3 302,3 317,28 302,53 18,53 3,28" fill="#12508c" stroke="#082849" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="20,6 300,6 313,28 300,50 20,50 7,28" fill="url(#trophyRibbonGrad)" stroke="#5cc0ff" stroke-width="1.4" stroke-linejoin="round"/>
+              <polygon points="22,8 298,8 307,23 13,23" fill="rgba(255,255,255,0.16)"/>
+            </svg>
+            <div class="trophy-ribbon-row">
+              <span class="trophy-ribbon-year">2022</span>
+              <span class="trophy-ribbon-score-wrap">
+                <svg class="trophy-cup-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h12v4a6 6 0 0 1-12 0V4Z" fill="url(#trophyCupGrad)" stroke="#5c3402" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M6 6H3.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 5.5 12H7M18 6h2.5A1.5 1.5 0 0 1 22 7.5v1A3.5 3.5 0 0 1 18.5 12H17" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M12 14v4M8 21h8M9 18h6l.8 3H8.2L9 18Z" fill="#d97706" stroke="#5c3402" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span class="trophy-ribbon-score">75%</span>
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- Stop 2: Arena 4 (Serenity Peak) -->
         <div class="road-stop" role="button" tabindex="0" aria-label="Arena 4: Serenity Peak — S.M.S Pre-University College" onclick="openModal(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(1);}">
           <span class="road-stop-badge">Arena 4 &middot; Serenity Peak</span>
           <img class="arena-thumb" src="images/arena-2.webp" alt="Arena 4 — Serenity Peak" loading="lazy" decoding="async"/>
+          <h3 class="trophy-inst-title">S.M.S Pre-University College</h3>
+          <div class="trophy-ribbon">
+            <svg class="trophy-ribbon-bg" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="18,3 302,3 317,28 302,53 18,53 3,28" fill="#12508c" stroke="#082849" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="20,6 300,6 313,28 300,50 20,50 7,28" fill="url(#trophyRibbonGrad)" stroke="#5cc0ff" stroke-width="1.4" stroke-linejoin="round"/>
+              <polygon points="22,8 298,8 307,23 13,23" fill="rgba(255,255,255,0.16)"/>
+            </svg>
+            <div class="trophy-ribbon-row">
+              <span class="trophy-ribbon-year">2022-2024</span>
+              <span class="trophy-ribbon-score-wrap">
+                <svg class="trophy-cup-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h12v4a6 6 0 0 1-12 0V4Z" fill="url(#trophyCupGrad)" stroke="#5c3402" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M6 6H3.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 5.5 12H7M18 6h2.5A1.5 1.5 0 0 1 22 7.5v1A3.5 3.5 0 0 1 18.5 12H17" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M12 14v4M8 21h8M9 18h6l.8 3H8.2L9 18Z" fill="#d97706" stroke="#5c3402" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span class="trophy-ribbon-score">89%</span>
+              </span>
+            </div>
+          </div>
         </div>
 
         <!-- Stop 3: Arena 9 (Royal Arena) -->
         <div class="road-stop" role="button" tabindex="0" aria-label="Arena 9: Royal Arena — Dr. N.S.A.M First Grade College" onclick="openModal(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(2);}">
           <span class="road-stop-badge">Arena 9 &middot; Royal Arena</span>
           <img class="arena-thumb" src="images/arena-3.webp" alt="Arena 9 — Royal Arena" loading="lazy" decoding="async"/>
+          <h3 class="trophy-inst-title">DR.NSAM First Grade College</h3>
+          <div class="trophy-ribbon">
+            <svg class="trophy-ribbon-bg" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+              <polygon points="18,3 302,3 317,28 302,53 18,53 3,28" fill="#12508c" stroke="#082849" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="20,6 300,6 313,28 300,50 20,50 7,28" fill="url(#trophyRibbonGrad)" stroke="#5cc0ff" stroke-width="1.4" stroke-linejoin="round"/>
+              <polygon points="22,8 298,8 307,23 13,23" fill="rgba(255,255,255,0.16)"/>
+            </svg>
+            <div class="trophy-ribbon-row">
+              <span class="trophy-ribbon-year">2024-2027</span>
+              <span class="trophy-ribbon-score-wrap">
+                <svg class="trophy-cup-svg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 4h12v4a6 6 0 0 1-12 0V4Z" fill="url(#trophyCupGrad)" stroke="#5c3402" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M6 6H3.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 5.5 12H7M18 6h2.5A1.5 1.5 0 0 1 22 7.5v1A3.5 3.5 0 0 1 18.5 12H17" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M12 14v4M8 21h8M9 18h6l.8 3H8.2L9 18Z" fill="#d97706" stroke="#5c3402" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span class="trophy-ribbon-score">9.27 CGPA</span>
+              </span>
+            </div>
+          </div>
         </div>
 
       </div><!-- /.trophy-road -->

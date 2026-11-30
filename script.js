@@ -201,6 +201,7 @@ var PROJECTS = [
     summary: 'Converts uploaded student notes (PDF, DOCX, TXT, scanned pages) into a grounded AI tutor with hybrid BM25/vector retrieval, flashcards, quizzes, and model exam papers.',
     tags: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite', 'Hybrid RAG', 'OCR'],
     repoUrl: 'https://github.com/aexght/ICARUS',
+    articleUrl: 'blog/icarus-structured-rag.html',
     highlights: [
       'Document intelligence pipeline with pypdfium2 extraction & Windows OCR fallback for scanned pages',
       'Hybrid BM25 + semantic-style retrieval with citation provenance and grounding validation',
@@ -220,6 +221,7 @@ var PROJECTS = [
     summary: 'Machine-learning behavioral anomaly detection system using Isolation Forest to flag suspicious login activity beyond static security rules.',
     tags: ['Python', 'Scikit-learn', 'Isolation Forest', 'Feature Engineering', 'Security'],
     repoUrl: null,
+    articleUrl: 'blog/lam-isolation-forest.html',
     highlights: [
       'Trained on V2 dataset: 112,131 authentication rows across 500 synthetic users and 20 domain features (14 numerical, 3 boolean, 3 categorical)',
       'Evaluated ~138 Isolation Forest hyperparameter combinations across random, user-level, and temporal splits',
@@ -238,6 +240,7 @@ var PROJECTS = [
     summary: 'Voice-oriented AI desktop companion that interacts with Windows through allowlisted safe app launching, safety-gated actions, and hands-free dictation.',
     tags: ['Python', 'Voice AI', 'State Machines', 'Windows Automation', 'Safety Gates'],
     repoUrl: null,
+    articleUrl: 'blog/nomad-bella-desktop-ai.html',
     highlights: [
       'Strict Windows application allowlist with safe subprocess launching, folder/terminal opening',
       'Clarification and risk-confirmation state machines for safety-controlled OS execution',
@@ -257,6 +260,7 @@ var PROJECTS = [
     summary: 'Offline-oriented personal AI companion architected around persistent local memory so conversations feel continuous rather than isolated chats.',
     tags: ['Python', 'SQLite', 'FTS5', 'Event Bus', 'Memory Architecture'],
     repoUrl: null,
+    articleUrl: 'blog/nomad-bella-desktop-ai.html',
     highlights: [
       'Modular architecture featuring an Event Bus, Config Manager, Logger, and Memory Manager',
       '4-layer SQLite + FTS5 memory system: Identity, Episodic, Project, and Knowledge memories',
@@ -276,6 +280,7 @@ var PROJECTS = [
     summary: 'Data-driven career guidance system leveraging machine learning to help students explore suitable academic and career pathways.',
     tags: ['Python', 'Machine Learning', 'Decision Support', 'EdTech'],
     repoUrl: null,
+    articleUrl: 'blog/altiora-student-first-ml.html',
     highlights: [
       'Student-centered pathway exploration tailored around interests, capabilities, and educational profiles',
       'Recommendation-oriented ML direction complementing security anomaly modeling (LAM)',
@@ -294,6 +299,7 @@ var PROJECTS = [
     summary: 'Hardware-to-PC prototype that streams live Android phone motion sensor data over ADB logcat into Python to control desktop input.',
     tags: ['Java', 'Android', 'ADB', 'Python', 'Sensors'],
     repoUrl: null,
+    articleUrl: 'blog/motionmouse-android-adb.html',
     highlights: [
       'Captures real-time smartphone motion telemetry inside an Android Studio Java activity',
       'Streams MOTION_DATA payloads via ADB logcat directly into a Python desktop processing script',
@@ -313,6 +319,7 @@ var PROJECTS = [
     summary: "'Snap, Spot, Stop' — computer vision prototype direction exploring pretrained ResNet-50 and TensorFlow Lite for mobile skin-condition image analysis.",
     tags: ['ResNet-50', 'TensorFlow', 'TFLite', 'Computer Vision'],
     repoUrl: null,
+    articleUrl: 'blog/panacea-plane-runner-prototypes.html',
     highlights: [
       'Explores transfer learning with pretrained ResNet-50 for skin-condition image classification',
       'Targets lightweight on-device mobile inference via TensorFlow Lite',
@@ -331,6 +338,7 @@ var PROJECTS = [
     summary: 'Endless runner game prototype built in Godot where a plane weaves past building obstacles with custom collision, respawn, and restart loops.',
     tags: ['Godot', 'Game Logic', '2D Physics', 'Scene Management'],
     repoUrl: null,
+    articleUrl: 'blog/panacea-plane-runner-prototypes.html',
     highlights: [
       'Reimagines Chrome Dino with a plane controller and dynamically spawning building hazards',
       'Implemented obstacle collision detection, respawn behavior, and game-over/restart state logic'
@@ -349,6 +357,7 @@ var PROJECTS = [
     summary: 'Student decision-support app concept helping Class 10 students compare educational streams based on personal preferences and strengths.',
     tags: ['EdTech', 'Career Exploration', 'Decision Support'],
     repoUrl: null,
+    articleUrl: 'blog/altiora-student-first-ml.html',
     highlights: [
       'Helps Class 10 students evaluate academic streams with clear comparisons and guidance',
       'Structured around preference gathering and educational pathway awareness'
@@ -407,8 +416,8 @@ var PROJECT_ICONS = {
 var HEADER_FIT = [
   { id: 'mLabel', max: 24, min: 13 },
   { id: 'sHeaderTitle', max: 24, min: 13 },
-  { id: 'pHeaderTitle', max: 30, min: 13 },
-  { id: 'clHeaderTitle', max: 28, min: 12 },
+  { id: 'pHeaderTitle', max: 24, min: 13 },
+  { id: 'clHeaderTitle', max: 24, min: 13 },
   { id: 'pfHeaderTitle', max: 24, min: 14 },
   { id: 'cpTitle', max: 24, min: 14 },
   { id: 'rsTitle', max: 24, min: 14 }
@@ -812,35 +821,72 @@ function openProject(id) {
   var overlay = document.getElementById('projectOverlay');
   if (!p || !overlay) return;
 
+  var bodyEl = document.getElementById('projectBody');
   document.getElementById('pHeaderTitle').textContent = p.title;
   document.getElementById('pIcon').innerHTML = PROJECT_ICONS[p.id] || PROJECT_ICONS.icarus;
   document.getElementById('pTitle').textContent = p.title;
   document.getElementById('pSubtitle').textContent = p.subtitle;
 
   var statusEl = document.getElementById('pStatus');
+  var statusCls = p.statusType === 'active' ? 'is-green' : (p.statusType === 'concept' ? 'is-blue' : 'is-amber');
   statusEl.textContent = p.status;
-  statusEl.className = 'status-pill pm-status-pill status-' + p.statusType;
+  statusEl.className = 'cr-project-status-pill ' + statusCls;
 
-  document.getElementById('pCrowns').innerHTML = buildCrownsMarkup(p.crowns, p.crownLabel);
+  document.getElementById('pCrowns').innerHTML = '<div class="cr-crown-badge">' + buildCrownsMarkup(p.crowns, p.crownLabel) + '</div>';
   document.getElementById('pDesc').textContent = p.summary;
 
-  document.getElementById('pHighlights').innerHTML = p.highlights.map(function (h) {
-    return '<li>' + escapeHtml(h) + '</li>';
+  document.getElementById('pHighlights').innerHTML = p.highlights.map(function (h, idx) {
+    var num = idx + 1 < 10 ? '0' + (idx + 1) : String(idx + 1);
+    return '<div class="cr-project-highlight">'
+      + '<span class="cr-highlight-num">' + num + '</span>'
+      + '<span class="cr-highlight-text">' + escapeHtml(h) + '</span>'
+      + '</div>';
   }).join('');
 
   document.getElementById('pTags').innerHTML = p.tags.map(function (t) {
     return '<span class="mtag">' + escapeHtml(t) + '</span>';
   }).join('');
 
-  var footer = document.getElementById('pFooter');
+  var ctas = [];
   if (p.repoUrl) {
-    footer.innerHTML = '<a href="' + escapeHtml(p.repoUrl) + '" target="_blank" rel="noopener noreferrer" class="cr-btn pm-cta-btn">View on GitHub &#8599;</a>';
+    ctas.push({
+      href: p.repoUrl,
+      targetBlank: true,
+      cls: 'cr-pill-blue',
+      label: 'View on GitHub &#8599;',
+      icon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>'
+    });
+  }
+  if (p.articleUrl) {
+    ctas.push({
+      href: p.articleUrl,
+      targetBlank: false,
+      cls: 'cr-pill-green',
+      label: 'Read Case Study &rarr;',
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
+    });
+  }
+
+  var footer = document.getElementById('pFooter');
+  if (ctas.length > 0) {
+    footer.innerHTML = ctas.map(function (c) {
+      var spanCls = ctas.length === 1 ? ' cr-pill-span2' : '';
+      var attrs = c.targetBlank ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return '<a href="' + escapeHtml(c.href) + '"' + attrs + ' class="cr-pill-btn ' + c.cls + spanCls + '">'
+        + c.icon + '<span>' + c.label + '</span></a>';
+    }).join('');
   } else {
     var badgeLabel = p.category === 'concept'
       ? 'Concept Blueprint'
       : (p.category === 'prototype' ? 'Prototype Direction' : 'Local / Private Build');
-    footer.innerHTML = '<span class="pm-local-badge">' + escapeHtml(badgeLabel) + '</span>';
+    footer.innerHTML = '<span class="cr-pill-btn cr-pill-grey cr-pill-static cr-pill-span2"><span>' + escapeHtml(badgeLabel) + '</span></span>';
   }
+
+  var footerId = document.getElementById('pFooterId');
+  if (footerId) {
+    footerId.textContent = 'Battle Log · ' + (p.crownLabel || 'PROJECT') + ' · ' + p.status;
+  }
+  if (bodyEl) bodyEl.scrollTop = 0;
 
   overlay.classList.add('open');
   setBodyLock();
@@ -1150,6 +1196,8 @@ function onResumeDownload() {
 var CERTS = [
   {
     headerTitle: 'INTERNSHIP CERTIFICATE',
+    badge: '2 MONTHS',
+    footerNote: 'Verified Credential · Royal Consultants',
     img: 'images/cert-royal-internship.webp',
     alt: 'Royal Consultants Internship Certificate — Sardar Fariss Hasan',
     platform: 'Royal Consultants • Durar Masagh Group',
@@ -1162,6 +1210,8 @@ var CERTS = [
   },
   {
     headerTitle: 'FIGMA UI UX ADVANCED',
+    badge: '16 HRS',
+    footerNote: 'Verified Credential · Udemy',
     img: 'images/cert-figma-uiux.webp',
     alt: 'Figma UI UX Design Advanced Certificate',
     platform: 'Udemy',
@@ -1174,6 +1224,8 @@ var CERTS = [
   },
   {
     headerTitle: 'CLOUD SECURITY PRINCIPLES',
+    badge: 'VERIFIED',
+    footerNote: 'Verified Credential · Google Cloud',
     img: 'images/cert-google-cloud.webp',
     alt: 'Intro to Security Principles in Cloud Computing Certificate',
     platform: 'Coursera • Google Cloud',
@@ -1185,6 +1237,8 @@ var CERTS = [
   },
   {
     headerTitle: 'META FRONT-END DEVELOPER',
+    badge: '9 COURSES',
+    footerNote: 'Verified Credential · Meta',
     img: 'images/cert-meta-frontend.webp',
     alt: 'Meta Front-End Developer Certificate',
     platform: 'Coursera • Meta',
@@ -1196,6 +1250,8 @@ var CERTS = [
   },
   {
     headerTitle: 'CYBERSECURITY FOUNDATIONS',
+    badge: 'VERIFIED',
+    footerNote: 'Verified Credential · Google',
     img: 'images/cert-google-cyber.webp',
     alt: 'Foundations of Cybersecurity Certificate',
     platform: 'Coursera • Google',
@@ -1216,7 +1272,10 @@ function openCertLightbox(index) {
   var imgEl = document.getElementById('clImg');
   var platformEl = document.getElementById('clPlatform');
   var titleEl = document.getElementById('clTitle');
+  var badgeEl = document.getElementById('clBadge');
   var metaEl = document.getElementById('clMeta');
+  var fullLinkEl = document.getElementById('clFullLink');
+  var footerIdEl = document.getElementById('clFooterId');
   var bodyEl = document.getElementById('certLbBody');
 
   if (headerTitle) headerTitle.textContent = cert.headerTitle;
@@ -1226,18 +1285,27 @@ function openCertLightbox(index) {
   }
   if (platformEl) platformEl.textContent = cert.platform;
   if (titleEl) titleEl.textContent = cert.title;
+  if (badgeEl) badgeEl.textContent = cert.badge || 'VERIFIED';
 
   if (metaEl) {
-    metaEl.innerHTML = '';
-    cert.meta.forEach(function (item) {
-      var pill = document.createElement('div');
-      pill.className = 'cl-meta-pill';
-      pill.appendChild(document.createTextNode(item.label + ' '));
-      var valSpan = document.createElement('span');
-      valSpan.textContent = item.value;
-      pill.appendChild(valSpan);
-      metaEl.appendChild(pill);
-    });
+    var metaList = cert.meta || [];
+    metaEl.className = 'cr-cert-meta-grid ' + (metaList.length >= 3 ? 'has-3' : 'has-2');
+    metaEl.innerHTML = metaList.map(function (item, idx) {
+      var pillCls = idx === 0 ? 'cr-pill-green' : 'cr-pill-blue';
+      var spanCls = (metaList.length === 3 && idx === 2) ? ' cr-cert-span-mobile' : '';
+      var cleanLbl = String(item.label || '').replace(/:$/, '');
+      return '<div class="cr-settings-cell' + spanCls + '">'
+        + '<span class="cr-settings-label">' + escapeHtml(cleanLbl) + '</span>'
+        + '<span class="cr-pill-btn ' + pillCls + ' cr-pill-static cr-cert-pill-wrap"><span>' + escapeHtml(item.value) + '</span></span>'
+        + '</div>';
+    }).join('');
+  }
+
+  if (fullLinkEl) {
+    fullLinkEl.href = cert.img || '#';
+  }
+  if (footerIdEl) {
+    footerIdEl.textContent = cert.footerNote || ('Verified Credential · ' + cert.platform);
   }
 
   if (bodyEl) bodyEl.scrollTop = 0;
