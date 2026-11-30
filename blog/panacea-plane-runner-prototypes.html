@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning by Prototyping: From ResNet-50 Mobile CV to a Godot Runner — Sardar Fariss Hasan</title>
+  <meta name="description" content="What two completely different prototypes — Panacea (&#x27;Snap, Spot, Stop&#x27;) with TFLite and a Godot 2D plane runner — taught me about scoping and iteration."/>
+  <meta name="author" content="Sardar Fariss Hasan"/>
+  <meta name="theme-color" content="#0a0720"/>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="Learning by Prototyping: From ResNet-50 Mobile CV to a Godot Runner — Sardar Fariss Hasan"/>
+  <meta property="og:description" content="What two completely different prototypes — Panacea (&#x27;Snap, Spot, Stop&#x27;) with TFLite and a Godot 2D plane runner — taught me about scoping and iteration."/>
+  <meta property="og:image" content="../images/og-preview.jpg"/>
+  <meta property="og:url" content="https://aexght.github.io/portfolio/blog/panacea-plane-runner-prototypes.html"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Learning by Prototyping: From ResNet-50 Mobile CV to a Godot Runner — Sardar Fariss Hasan"/>
+  <meta name="twitter:description" content="What two completely different prototypes — Panacea (&#x27;Snap, Spot, Stop&#x27;) with TFLite and a Godot 2D plane runner — taught me about scoping and iteration."/>
+  <meta name="twitter:image" content="../images/og-preview.jpg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="blog.css"/>
+</head>
+<body>
+
+<div class="arena-bg">
+  <img src="../images/bg-arena-wall.webp" alt="" class="blog-bg-img"/>
+  <div class="arena-overlay"></div>
+</div>
+
+<div class="read-progress-track" aria-hidden="true">
+  <div class="read-progress-fill" id="readProgress"></div>
+</div>
+
+<header class="blog-topbar">
+  <div class="blog-topbar-actions">
+    <a href="index.html" class="cr-pill-btn cr-pill-blue blog-back-btn"><span>&larr; All Articles</span></a>
+    <a href="../index.html#blog" class="cr-pill-btn cr-pill-grey blog-back-btn"><span>&larr; Portfolio</span></a>
+  </div>
+  <div class="blog-topbar-meta">
+    <span class="blog-topbar-badge">Prototypes &middot; CV &amp; Godot</span>
+    <span class="blog-read-time">5 min read</span>
+  </div>
+</header>
+
+<main class="blog-page-main">
+  <article class="article-shell">
+    <header class="article-hero">
+      <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+        <a href="../index.html">Arena</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="index.html">Blog Hub</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span class="bc-current">Panacea CV &amp; Plane Runner</span>
+      </nav>
+      <div class="article-kicker-row">
+        <span class="blog-cat-pill">Prototypes &middot; CV &amp; Godot</span>
+        <span class="blog-read-time">5 min read</span>
+      </div>
+      <h1 class="article-title">Learning by Prototyping: From ResNet-50 Mobile CV to a Godot Runner</h1>
+      <p class="article-subtitle">
+        What two completely different prototypes&mdash;Panacea (&ldquo;Snap, Spot, Stop&rdquo;) with TFLite and a Godot 2D plane runner&mdash;taught me about scoping, inference, and game loops.
+      </p>
+      <div class="article-author-bar">
+        <div class="article-author-left">
+          <img src="../images/profile-avatar.webp" alt="Sardar Fariss Hasan" class="article-author-avatar"/>
+          <div>
+            <div class="article-author-name">Sardar Fariss Hasan</div>
+            <div class="article-author-role">Final Year BCA &middot; Panacea &amp; Plane Runner Prototypes</div>
+          </div>
+        </div>
+        <span class="blog-read-time">Dual Prototype Retrospective</span>
+      </div>
+
+      <div class="article-diagram-box" aria-label="Comparing Panacea on-device CV prototype and Plane Runner Godot loop">
+        <svg viewBox="0 0 620 144" fill="none">
+          <rect x="16" y="22" width="276" height="100" rx="12" fill="#1d113e" stroke="#f472b6" stroke-width="2.2"/>
+          <text x="154" y="48" text-anchor="middle" fill="#fbcfe8" font-size="11.5" font-family="sans-serif" font-weight="bold">Panacea (&ldquo;Snap, Spot, Stop&rdquo;)</text>
+          <text x="154" y="68" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="sans-serif">Pretrained ResNet-50 Transfer Learning</text>
+          <text x="154" y="86" text-anchor="middle" fill="#bae6fd" font-size="9.5" font-family="sans-serif">On-Device TFLite Footprint Constraints</text>
+          <text x="154" y="106" text-anchor="middle" fill="#fde047" font-size="9" font-family="sans-serif">Honest Stage: CV Pitch &amp; Prototype</text>
+
+          <rect x="328" y="22" width="276" height="100" rx="12" fill="#102247" stroke="#fde047" stroke-width="2.2"/>
+          <text x="466" y="48" text-anchor="middle" fill="#fde047" font-size="11.5" font-family="sans-serif" font-weight="bold">Plane Runner (DinoGame)</text>
+          <text x="466" y="68" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="sans-serif">Godot Engine &middot; 2D Physics &amp; Spawner</text>
+          <text x="466" y="86" text-anchor="middle" fill="#4ade80" font-size="9.5" font-family="sans-serif">Collision &middot; Respawn &middot; Game-Over Loops</text>
+          <text x="466" y="106" text-anchor="middle" fill="#93c5fd" font-size="9" font-family="sans-serif">Hands-On Scene State Debugging</text>
+        </svg>
+      </div>
+    </header>
+
+    <div class="article-body">
+      <div class="article-prose">
+        <h2>Why Exploratory Prototypes Belong in a Portfolio (Honestly Labeled)</h2>
+        <p>
+          Not every useful engineering build needs to become a multi-month production suite. Some projects exist specifically to test an unfamiliar constraint fast&mdash;see where memory, latency, or state logic pushes back, learn the sharp edges firsthand, and document the scope honestly.
+        </p>
+        <p>
+          Two side-quests in my Battle Log could hardly look more different on the surface: <strong>Panacea</strong>, a mobile computer-vision health concept exploring <strong>ResNet-50</strong> and <strong>TensorFlow Lite</strong>, and <strong>Plane Runner (DinoGame)</strong>, a 2D endless runner game built in <strong>Godot</strong>. Together, they taught me crisp lessons about scoping and real-time loops.
+        </p>
+
+        <h2>Panacea (&ldquo;Snap, Spot, Stop&rdquo;): Mobile Constraints Meet ResNet-50</h2>
+        <p>
+          Panacea explored whether transfer learning on a pretrained <strong>ResNet-50</strong> backbone could support mobile skin-condition image screening with lightweight <strong>TensorFlow Lite (TFLite)</strong> on-device inference. Working through that concept exposed realistic constraints immediately:
+        </p>
+        <ul>
+          <li><strong>Model Footprint vs. Edge Reality:</strong> Heavy image backbones need quantization and careful preprocessing normalization to run briskly on handheld hardware without sluggish startup.</li>
+          <li><strong>Clinical Scope Responsibility:</strong> Labeling Panacea transparently as a <em>technical prototype &amp; pitch direction</em> matters deeply&mdash;visual triage concepts require rigorous validation and clinical oversight far beyond a student benchmark notebook.</li>
+        </ul>
+
+        <div class="spec-grid">
+          <div class="spec-card">
+            <div class="spec-card-lbl">Computer Vision Track</div>
+            <div class="spec-card-val">ResNet-50 &rarr; TFLite</div>
+            <div class="spec-card-desc">Explored transfer learning and compact on-device conversion constraints for mobile image screening concepts.</div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-card-lbl">Game Engine Track</div>
+            <div class="spec-card-val">Godot 2D State Loops</div>
+            <div class="spec-card-desc">Built dynamic obstacle spawning, hit-detection collisions, respawn rules, and clean game-over/restart resets.</div>
+          </div>
+        </div>
+
+        <h2>Plane Runner in Godot: Debugging Collision &amp; Restart State Loops</h2>
+        <p>
+          Switching over to <strong>Godot</strong> for <strong>Plane Runner</strong> shifted my focus from neural network weights to deterministic frame-by-frame gameplay loops. Reimagining Chrome Dino with a plane weaving past dynamically spawned building hazards sounded simple until edge cases appeared:
+        </p>
+        <ul>
+          <li><strong>Dynamic Obstacle Spawning &amp; Cleanup:</strong> Off-screen building hazards had to queue cleanly without leaking active physics nodes during longer runs.</li>
+          <li><strong>Collision, Respawn &amp; Restart Fidelity:</strong> Half-reset scene state&mdash;where velocity, score timers, or obstacle positions carry over after hitting a building&mdash;quickly breaks feel. Explicitly resetting scene states on game-over fixed ghost collisions cleanly.</li>
+        </ul>
+
+        <div class="callout-box">
+          <div class="callout-title">Two Lenses on the Same Habit</div>
+          <p>
+            Whether constraining a pretrained neural net onto TFLite or debugging collision reset signals inside a Godot scene tree, fast scoped prototyping sharpens engineering judgment without tempting you to exaggerate how far a prototype has gone.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <nav class="article-next-section" aria-label="Continue reading">
+    <h2 class="article-next-heading">Continue Reading</h2>
+    <div class="article-next-grid">
+      <a href="motionmouse-android-adb.html" class="article-next-card">
+        <span class="article-next-kicker">&larr; Previous Article &middot; Systems &amp; Android</span>
+        <span class="article-next-title">Phone as a PC Controller: Streaming Android Sensors Over ADB</span>
+      </a>
+      <a href="icarus-structured-rag.html" class="article-next-card">
+        <span class="article-next-kicker">Next Article &rarr; AI Engineering</span>
+        <span class="article-next-title">Why I Kept Structured RAG Off by Default in ICARUS 2.0</span>
+      </a>
+    </div>
+    <div class="article-next-footer">
+      <a href="index.html" class="cr-pill-btn cr-pill-blue blog-back-btn">
+        <span>All 9 Articles (Blog Hub)</span>
+      </a>
+    </div>
+  </nav>
+</main>
+
+<script>
+  (function () {
+    var fill = document.getElementById('readProgress');
+    function updateProgress() {
+      if (!fill) return;
+      var doc = document.documentElement;
+      var maxScroll = doc.scrollHeight - window.innerHeight;
+      var pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      fill.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  })();
+</script>
+</body>
+</html>

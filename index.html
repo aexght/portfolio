@@ -4,6 +4,26 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Sardar Fariss Hasan — Portfolio</title>
+  <meta name="description" content="Sardar Fariss Hasan — Final Year BCA portfolio featuring ICARUS 2.0 (Hybrid RAG), Login Authentication Model (Isolation Forest ML), Project Bella, Project Nomad, and UI/UX engineering at Royal Consultants."/>
+  <meta name="author" content="Sardar Fariss Hasan"/>
+  <meta name="theme-color" content="#0a0720"/>
+
+  <!-- Favicons & Touch Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png"/>
+
+  <!-- OpenGraph & Twitter Card -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Sardar Fariss Hasan — Portfolio"/>
+  <meta property="og:description" content="Sardar Fariss Hasan — Final Year BCA portfolio featuring ICARUS 2.0 (Hybrid RAG), Login Authentication Model (Isolation Forest ML), Project Bella, Project Nomad, and UI/UX engineering at Royal Consultants."/>
+  <meta property="og:image" content="https://aexght.github.io/portfolio/images/og-preview.jpg"/>
+  <meta property="og:url" content="https://aexght.github.io/portfolio/"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Sardar Fariss Hasan — Portfolio"/>
+  <meta name="twitter:description" content="Final Year BCA portfolio featuring ICARUS 2.0, LAM (Isolation Forest ML), Project Bella, Project Nomad, and UI/UX engineering at Royal Consultants."/>
+  <meta name="twitter:image" content="https://aexght.github.io/portfolio/images/og-preview.jpg"/>
 
   <!-- Google Fonts (fallback if ClashRegular fails to load) -->
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
@@ -15,10 +35,10 @@
 
 <!-- ============================================================
      BACKGROUND
-     Image: images/clashwall.png (dark texture with CR crown & sword pattern)
+     Image: images/bg-arena-wall.webp (dark texture with CR crown & sword pattern)
      ============================================================ -->
 <div class="arena-bg">
-  <img id="arenaBg" src="images/newclashwall.png" alt="Background"/>
+  <img id="arenaBg" src="images/bg-arena-wall.webp" alt="Background"/>
   <div class="arena-overlay"></div>
 </div>
 
@@ -27,24 +47,50 @@
      ============================================================ -->
 <div class="chest-flash" id="chestFlash"></div>
 
+<!-- Global Floating Toast Notification (above all overlays) -->
+<div class="deck-toast" id="deckToast" role="alert" aria-live="polite">
+  <svg class="deck-toast-icon" viewBox="0 0 20 20" fill="currentColor">
+    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z" clip-rule="evenodd"/>
+  </svg>
+  <span id="deckToastMsg">Deck Copied to Clipboard!</span>
+</div>
+
 <!-- ============================================================
      ARENA POPUP MODAL — opens when a Trophy Road circle is clicked
      ============================================================ -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeBg(event)">
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="mLabel" onclick="closeBg(event)">
   <div class="modal">
     <div class="modal-header">
       <span class="modal-label" id="mLabel"></span>
-      <div class="modal-close" onclick="closeModal()">&#10005;</div>
+      <button type="button" class="modal-close" aria-label="Close arena details" onclick="closeModal()">&#10005;</button>
     </div>
-    <div class="modal-body" id="modalBody">
-      <!-- Arena thumbnail (arena1.png / arena2.png / arena3.png) injected by JS -->
-      <img class="modal-img" id="mImg" src="" alt="Arena"/>
-      <div class="modal-title" id="mTitle"></div>
-      <div class="modal-subtitle" id="mSub"></div>
-      <div class="modal-stats" id="mStats"></div>
-      <!-- Description removed as requested -->
+    <div class="modal-body arena-modal-body" id="modalBody">
+      <div class="arena-banner">
+        <img class="modal-img" id="mImg" src="" alt="Campus Arena"/>
+        <div class="arena-banner-scrim"></div>
+        <div class="arena-loc-pill" id="mLocPill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="mLoc"></span>
+        </div>
+      </div>
+      <div class="arena-content">
+        <div class="modal-title" id="mTitle"></div>
+        <div class="modal-subtitle" id="mSub"></div>
+        <div class="arena-affiliation" id="mAffiliation"></div>
+        <div class="modal-stats" id="mStats"></div>
+        <div class="arena-about-box">
+          <div class="arena-about-head">
+            <span class="arena-about-heading">About the Institution</span>
+            <a class="arena-web-link" id="mWebsite" href="" target="_blank" rel="noopener noreferrer" hidden>Official Website &#8599;</a>
+          </div>
+          <p class="arena-about-text" id="mAbout"></p>
+        </div>
+        <div class="arena-tags-wrap" id="mTags"></div>
+      </div>
     </div>
-    <div class="modal-footer" id="mFooter"></div>
   </div>
 </div>
 
@@ -62,27 +108,208 @@
       <div class="skill-modal-title" id="sTitle" style="font-family:var(--cr);font-size:1.1rem;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-align:center;margin-bottom:4px;"></div>
       <div id="sDesc" style="font-size:.83rem;color:rgba(255,255,255,.6);text-align:center;margin-bottom:16px;line-height:1.65;"></div>
       <div class="skill-tools-grid" id="sTools"></div>
+      <div class="skill-proven-wrap" id="sProvenWrap" hidden>
+        <div class="skill-proven-heading">Proven in Battles</div>
+        <div class="skill-proven-chips" id="sProvenChips"></div>
+      </div>
     </div>
     <div class="skill-modal-footer" id="sFooter"></div>
   </div>
 </div>
 
 <!-- ============================================================
-     CONTACT POPUP MODAL — opens when the chest is clicked
+     PROJECT BATTLE REPORT MODAL — opens when a Battle Log card is clicked
      ============================================================ -->
-<div class="contact-popup-overlay" id="contactPopup" onclick="closeContactBg(event)">
-  <div class="contact-popup">
-    <div class="cp-header">
-      <span class="cp-title" id="cpTitle">Contact Unlocked!</span>
-      <div class="cp-close" onclick="closeContact()">&#10005;</div>
+<div class="project-overlay" id="projectOverlay" role="dialog" aria-modal="true" aria-labelledby="pHeaderTitle" onclick="closeProjectBg(event)">
+  <div class="project-modal">
+    <div class="project-modal-header">
+      <span class="project-header-title" id="pHeaderTitle"></span>
+      <button type="button" class="project-modal-close" aria-label="Close project modal" onclick="closeProject()">&#10005;</button>
     </div>
-    <div class="cp-body" id="contactBody">
-      <div class="cp-links">
-        <!-- Update these links with your real details -->
-        <a href="https://linkedin.com/in/sardar-fariss" target="_blank" class="cr-btn">LinkedIn</a>
-        <a href="https://github.com/sardar-fariss"      target="_blank" class="cr-btn">GitHub</a>
-        <a href="tel:+919999999999"                                      class="cr-btn">+91 99999 99999</a>
-        <a href="mailto:fariss@gmail.com"                                class="cr-btn">fariss@gmail.com</a>
+    <div class="project-modal-body" id="projectBody">
+      <div class="pm-meta-row">
+        <div class="pm-title-group">
+          <div class="pm-icon-badge" id="pIcon"></div>
+          <div class="pm-title-text">
+            <div class="modal-title pm-title" id="pTitle"></div>
+            <div class="modal-subtitle pm-subtitle" id="pSubtitle"></div>
+          </div>
+        </div>
+        <span class="status-pill pm-status-pill" id="pStatus"></span>
+      </div>
+      <div class="pm-crown-strip" id="pCrowns"></div>
+      <p class="pm-desc" id="pDesc"></p>
+      <div class="pm-highlights-wrap">
+        <div class="pm-highlights-heading">Key Engineering Highlights</div>
+        <ul class="pm-highlights-list" id="pHighlights"></ul>
+      </div>
+      <div class="pm-tags-wrap" id="pTags"></div>
+    </div>
+    <div class="project-modal-footer" id="pFooter"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CERTIFICATE LIGHTBOX MODAL — opens when any cert card is clicked
+     ============================================================ -->
+<div class="cert-lb-overlay" id="certLightbox" role="dialog" aria-modal="true" aria-labelledby="clHeaderTitle" onclick="closeCertLightboxBg(event)">
+  <div class="cert-lb-modal">
+    <div class="cert-lb-header">
+      <span class="cert-lb-header-title" id="clHeaderTitle"></span>
+      <button type="button" class="cert-lb-close" aria-label="Close certificate preview" onclick="closeCertLightbox()">&#10005;</button>
+    </div>
+    <div class="cert-lb-body cert-unified-body" id="certLbBody">
+      <div class="cl-stage-wrap">
+        <div class="cl-img-frame">
+          <img class="cl-img" id="clImg" src="" alt=""/>
+        </div>
+      </div>
+      <div class="cl-details-box">
+        <div class="cl-platform" id="clPlatform"></div>
+        <div class="modal-title cl-title" id="clTitle"></div>
+        <div class="cl-meta-row" id="clMeta"></div>
+        <div class="cl-badge-row">
+          <span class="pm-local-badge cl-verified-pill">Verified Credential</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PLAYER PROFILE MODAL — Clash Royale Settings Window Theme
+     ============================================================ -->
+<div class="profile-overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="pfHeaderTitle" onclick="closeProfileBg(event)">
+  <div class="profile-modal cr-settings-win">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title" id="pfHeaderTitle">Player Profile</span>
+      <button type="button" class="cr-settings-close" aria-label="Close player profile" onclick="closeProfile()">&#10005;</button>
+    </div>
+    <div class="cr-settings-frame" id="profileBody">
+      <!-- Royal-Blue Glossy Banner Strip -->
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <div class="cr-settings-avatar-wrap">
+            <img src="images/profile-avatar.webp" alt="Sardar Fariss Hasan" class="cr-settings-avatar"/>
+          </div>
+          <div>
+            <div class="cr-settings-banner-title">Sardar Fariss Hasan</div>
+            <div class="cr-settings-banner-sub">AI, ML &amp; UI/UX Builder</div>
+          </div>
+        </div>
+        <span class="cr-settings-banner-badge">LVL 20</span>
+      </div>
+
+      <!-- White Spotlight Card -->
+      <div class="cr-settings-spotlight">
+        <p class="cr-spotlight-note">
+          Welcome to my Arena! I&rsquo;m Fariss&mdash;a final-year BCA student building grounded AI tutors, persistent desktop companions, security ML models, and clean interfaces.
+        </p>
+        <p class="cr-spotlight-summary">
+          Final Year BCA (Hons) &middot; 9.35 CGPA &middot; Ex-UI/UX Intern @ Royal Consultants
+        </p>
+      </div>
+
+      <!-- Porcelain Lower Control Panel -->
+      <div class="cr-settings-panel">
+        <div class="cr-settings-grid-2">
+          <div class="cr-settings-cell">
+            <span class="cr-settings-label">Availability</span>
+            <span class="cr-pill-btn cr-pill-green cr-pill-static"><span>Open to Work</span></span>
+          </div>
+          <div class="cr-settings-cell">
+            <span class="cr-settings-label">Current Role</span>
+            <span class="cr-pill-btn cr-pill-green cr-pill-static"><span>Final Year BCA</span></span>
+          </div>
+        </div>
+
+        <div class="cr-settings-subhead">Arena Specialties</div>
+        <div class="cr-settings-grid-2">
+          <span class="cr-pill-btn cr-pill-blue cr-pill-static"><span>AI &amp; Hybrid RAG</span></span>
+          <span class="cr-pill-btn cr-pill-blue cr-pill-static"><span>Security ML</span></span>
+          <span class="cr-pill-btn cr-pill-blue cr-pill-static"><span>UI/UX &amp; Frontend</span></span>
+          <span class="cr-pill-btn cr-pill-blue cr-pill-static"><span>Voice Agents</span></span>
+        </div>
+
+        <div class="cr-settings-divider"></div>
+
+        <div class="cr-settings-grid-2">
+          <button type="button" class="cr-pill-btn cr-pill-blue" onclick="navigateFromProfile('#projects')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/></svg>
+            <span>Battle Log</span>
+          </button>
+          <button type="button" class="cr-pill-btn cr-pill-grey" onclick="navigateFromProfile('#contact')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 13h18"/><path d="M12 8v12"/></svg>
+            <span>Open Chest</span>
+          </button>
+        </div>
+
+        <div class="cr-settings-footer-id">Player ID: #AEXGHT-BCA &middot; Udupi, Karnataka, India</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACT POPUP MODAL — Clash Royale Settings Window Theme
+     ============================================================ -->
+<div class="contact-popup-overlay" id="contactPopup" role="dialog" aria-modal="true" aria-labelledby="cpTitle" onclick="closeContactBg(event)">
+  <div class="contact-popup cr-settings-win">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title" id="cpTitle">Contact Unlocked!</span>
+      <button type="button" class="cr-settings-close cp-close" aria-label="Close contact dialog" onclick="closeContact()">&#10005;</button>
+    </div>
+    <div class="cr-settings-frame" id="contactBody">
+      <!-- Royal-Blue Glossy Banner Strip -->
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <span class="cr-settings-brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <div>
+            <div class="cr-settings-banner-title">Arena Comms</div>
+            <div class="cr-settings-banner-sub">Reach Fariss Directly</div>
+          </div>
+        </div>
+        <span class="cr-settings-banner-badge">DIRECT LINKS</span>
+      </div>
+
+      <!-- White Spotlight Card -->
+      <div class="cr-settings-spotlight">
+        <p class="cr-spotlight-note">
+          Chest unlocked! Reach out for internships, AI/ML builds, UI/UX collaborations, or full-stack projects.
+        </p>
+        <div class="cr-spotlight-badge-row">
+          <span class="cr-spotlight-pill">Response: Fast</span>
+        </div>
+      </div>
+
+      <!-- Porcelain Lower Control Panel -->
+      <div class="cr-settings-panel">
+        <div class="cr-settings-grid-2">
+          <a href="https://github.com/aexght" target="_blank" rel="noopener noreferrer" class="cr-pill-btn cr-pill-blue">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/sardar-fariss-hasan-46875835b/" target="_blank" rel="noopener noreferrer" class="cr-pill-btn cr-pill-blue">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.5 8h4V23h-4V8Zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-7.9c0-1.88-.03-4.3-2.62-4.3-2.62 0-3.02 2.05-3.02 4.16V23h-4V8Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="mailto:farizsardar71@gmail.com" class="cr-pill-btn cr-pill-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email Me</span>
+          </a>
+          <button type="button" class="cr-pill-btn cr-pill-grey" onclick="copyContactEmail(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="12" height="14" rx="2"/><path d="M5 8v10a2 2 0 0 0 2 2h9"/></svg>
+            <span>Copy Email</span>
+          </button>
+          <a href="tel:+919108544028" class="cr-pill-btn cr-pill-blue cr-pill-span2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Call +91 91085 44028</span>
+          </a>
+        </div>
+
+        <div class="cr-settings-footer-id">GitHub: @aexght &middot; Udupi, Karnataka, India</div>
       </div>
     </div>
   </div>
@@ -92,30 +319,116 @@
      PAGE CONTENT
      ============================================================ -->
 <div class="page">
+  <div class="nav-drawer-overlay" id="navDrawerOverlay" onclick="closeNavDrawer()"></div>
 
   <!-- ── NAVIGATION BAR ── -->
   <nav>
-    <div class="nav-player">
-      <!-- Level badge (blue circle) -->
-      <div class="nav-level-badge">
-        <span class="nav-level-badge-lbl">LVL</span>
-        <span class="nav-level-badge-num">19</span>
-      </div>
-      <div class="nav-name-block">
+    <button type="button" class="nav-player" onclick="openProfile()" title="View Player Profile" aria-label="Open player profile">
+      <!-- XP Level Star Badge -->
+      <span class="nav-level-badge">
+        <img src="images/badge-user-level.webp" alt="" class="nav-level-img" aria-hidden="true"/>
+        <span class="nav-level-num">20</span>
+      </span>
+      <span class="nav-name-block">
         <span class="nav-name">Sardar Fariss Hasan</span>
-        <span class="nav-tag">Student</span>
+        <span class="nav-tag">Final Year BCA</span>
+      </span>
+    </button>
+    <button class="burger-btn" type="button" aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false" onclick="toggleNavDrawer()">
+      <img src="images/btn-menu.webp" alt="Open menu" class="nav-burger-img"/>
+    </button>
+  </nav>
+  <aside class="nav-drawer cr-settings-win" id="navDrawer" aria-hidden="true">
+    <div class="cr-settings-header">
+      <span class="cr-settings-title">Arena Menu</span>
+      <button class="cr-settings-close" type="button" aria-label="Close menu" onclick="closeNavDrawer()">&#10005;</button>
+    </div>
+    <div class="cr-settings-frame">
+      <div class="cr-settings-banner">
+        <div class="cr-settings-banner-left">
+          <span class="cr-settings-brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </span>
+          <div>
+            <div class="cr-settings-banner-title">Arena Menu</div>
+            <div class="cr-settings-banner-sub">Quick Section Jump</div>
+          </div>
+        </div>
+        <span class="cr-settings-banner-badge">7 SECTIONS</span>
+      </div>
+
+      <div class="cr-settings-spotlight nav-menu-spotlight">
+        <div>
+          <div class="nav-menu-player-name">Sardar Fariss Hasan</div>
+          <div class="nav-menu-player-role">Final Year BCA</div>
+        </div>
+        <span class="nav-menu-lvl-pill">LVL 20</span>
+      </div>
+
+      <div class="cr-settings-panel">
+        <div class="cr-settings-grid-2">
+          <a href="#skills" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="skills" onclick="closeNavDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M9 4V2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-2"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">Cards</span>
+              <span class="nav-link-sub">Skill Deck</span>
+            </span>
+          </a>
+          <a href="#about" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="about" onclick="closeNavDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">Journey</span>
+              <span class="nav-link-sub">Trophy Road</span>
+            </span>
+          </a>
+          <a href="#projects" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="projects" onclick="closeNavDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">Battles</span>
+              <span class="nav-link-sub">11 Projects</span>
+            </span>
+          </a>
+          <a href="#internship" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="internship" onclick="closeNavDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">League</span>
+              <span class="nav-link-sub">Internship</span>
+            </span>
+          </a>
+          <a href="#certs" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="certs" onclick="closeNavDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">Certs</span>
+              <span class="nav-link-sub">5 Verified</span>
+            </span>
+          </a>
+          <a href="#blog" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="blog" onclick="closeNavDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">Blog</span>
+              <span class="nav-link-sub">3 Articles</span>
+            </span>
+          </a>
+          <a href="#contact" class="nav-link-row cr-pill-btn cr-pill-blue" data-section="contact" onclick="closeNavDrawer()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 13h18"/><path d="M12 8v12"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">Chest</span>
+              <span class="nav-link-sub">Contact</span>
+            </span>
+          </a>
+          <button type="button" class="nav-link-row cr-pill-btn cr-pill-grey" onclick="openProfile()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg>
+            <span class="nav-link-text-stack">
+              <span class="nav-link-main">Profile</span>
+              <span class="nav-link-sub">Player Card</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="cr-settings-footer-id">Arena Navigation &middot; Tap to Jump</div>
       </div>
     </div>
-    <!-- Navigation links styled as CR blue buttons -->
-    <div class="nav-links">
-      <a href="#skills">Cards</a>
-      <a href="#about">Journey</a>
-      <a href="#projects">Battles</a>
-      <a href="#certs">Certs</a>
-      <a href="#blog">Blog</a>
-      <a href="#contact">Chest</a>
-    </div>
-  </nav>
+  </aside>
 
   <!-- ── HERO SECTION ── -->
   <section class="hero" id="hero">
@@ -125,91 +438,363 @@
       <div class="gem"></div><div class="gem"></div><div class="gem"></div><div class="gem"></div>
     </div>
 
-  <!-- Hero name row: CR1 shield (cr1-Photoroom.png) + name -->
-  <div class="hero-name-row">
-    <!-- Image: images/cr1-Photoroom.png (blue & gold CR crown badge) -->
-    <img src="images/cr1-Photoroom.png" alt="CR Shield" class="cr1-hero"/>
+    <!-- Hero name row: CR1 shield (badge-cr-shield.webp) + name -->
+    <div class="hero-name-row">
+      <img src="images/badge-cr-shield.webp" alt="CR Shield" class="cr1-hero"/>
       <h1 class="hero-name"><span>Sardar Fariss Hasan</span></h1>
     </div>
 
-    <p class="hero-title">Student</p>
+    <p class="hero-title">Final Year BCA &middot; AI, ML &amp; UI/UX Builder</p>
 
-    <!-- Profile photo (my-photo.jpg) inside spinning gold circle -->
+    <div class="hero-role-pills" aria-label="Core disciplines">
+      <span class="hero-role-pill">AI Engineering</span>
+      <span class="hero-role-pill">UI/UX Design</span>
+      <span class="hero-role-pill">Cybersecurity</span>
+    </div>
+
+    <!-- Profile photo inside King-Crest gold & royal-blue medallion ring -->
     <div class="profile-card">
       <div class="profile-frame">
-        <!-- Image: images/myprofilepic.png (personal portrait) -->
-        <img src="images/myprofilepic.png" alt="Sardar Fariss Hasan" class="profile-img"/>
+        <img src="images/profile-avatar.webp" alt="Sardar Fariss Hasan" class="profile-img"/>
         <div class="profile-glow"></div>
       </div>
     </div>
 
-    <p class="hero-desc">Deploying powerful code cards, combo strategies, and legendary builds — one push at a time. Welcome to my arena.</p>
+    <div class="hero-desc-panel">
+      <p class="hero-desc">Deploying powerful code cards, combo strategies, and legendary builds &mdash; one push at a time. Welcome to my arena.</p>
+    </div>
+
+    <!-- Hero Action Bar -->
+    <div class="hero-actions">
+      <a href="#skills" class="cr-btn hero-btn hero-btn-gold">Inspect Battle Deck</a>
+      <a href="#projects" class="cr-btn hero-btn hero-btn-blue">View Battle Log</a>
+    </div>
+
+    <!-- Arena Quick-Stats Strip -->
+    <div class="hero-stats-strip" aria-label="Portfolio highlights">
+      <div class="hero-stat-chip">
+        <span class="hero-stat-val">9.35</span>
+        <span class="hero-stat-lbl">BCA CGPA</span>
+      </div>
+      <div class="hero-stat-chip">
+        <span class="hero-stat-val">11</span>
+        <span class="hero-stat-lbl">Arena Projects</span>
+      </div>
+      <div class="hero-stat-chip">
+        <span class="hero-stat-val">2 Mo</span>
+        <span class="hero-stat-lbl">Industry Intern</span>
+      </div>
+      <div class="hero-stat-chip">
+        <span class="hero-stat-val">5</span>
+        <span class="hero-stat-lbl">Verified Certs</span>
+      </div>
+    </div>
   </section>
 
-  <!-- ── SKILL DECK ── -->
+  <!-- ── SKILL DECK (CLASH ROYALE BATTLE DECK) ── -->
   <section id="skills" class="section-panel">
     <div class="container">
       <h2 class="section-title">My Skill Deck</h2>
       <div class="divider"></div>
-      <p class="section-sub">Click a card to unlock details</p>
+      <p class="section-sub">Tap any card to inspect stats &amp; mastery</p>
 
-      <div class="cards-grid">
+      <!-- Hidden SVG Defs for reusable Elixir drops and Evolution gradients -->
+      <svg class="sr-only-svg" aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+        <defs>
+          <linearGradient id="elixirGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff7cf8"/>
+            <stop offset="45%" stop-color="#e01bb2"/>
+            <stop offset="100%" stop-color="#7a0058"/>
+          </linearGradient>
+          <radialGradient id="elixirGloss" cx="35%" cy="30%" r="40%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+          <g id="elixirDropDef">
+            <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+            <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+          </g>
+          <linearGradient id="evoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff00bb"/>
+            <stop offset="50%" stop-color="#9333ea"/>
+            <stop offset="100%" stop-color="#4c1d95"/>
+          </linearGradient>
+          <linearGradient id="champGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fffbeb"/>
+            <stop offset="30%" stop-color="#fde047"/>
+            <stop offset="65%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+      </svg>
 
-        <!-- Card 1: UI/UX Tools — LEGENDARY  | Image: images/card-mk.png (Mini Knight character) -->
-        <div class="card" data-rarity="legendary" onclick="openSkill(0)">
-          <div class="card-cost">1</div>
-          <img class="card-art" src="images/mk1-Photoroom.png" alt="UI/UX Tools"/>
-          <div class="card-name">UI/UX Tools</div>
-          <div class="card-desc">Design spells that enchant users</div><br>
-          <div class="card-tap">&#9654; Tap to unlock</div>
+      <!-- Authentic Clash Royale Decks UI Container -->
+      <div class="battle-deck-panel">
+
+        <!-- Row 1: Clash Royale "Decks" & "Collection" Folder Tabs + Meta Pills -->
+        <div class="deck-top-tabs">
+          <div class="deck-main-tabs">
+            <button type="button" class="main-tab active" aria-current="true">Decks</button>
+            <button type="button" class="main-tab collection" onclick="showDeckToast('8 / 8 Skill Cards Unlocked in Collection!')" title="View Unlocked Card Count">
+              <span>Collection</span>
+              <span class="collection-notif" aria-label="8 cards unlocked">8</span>
+            </button>
+          </div>
+          <div class="deck-badges-group">
+            <span class="deck-pill-badge badge-count">8/8 CARDS</span>
+            <span class="deck-pill-badge badge-lvl">AVG LVL 15</span>
+          </div>
         </div>
 
-        <!-- Card 2: CAD & Design — EPIC  | Image: images/card-witch.png (Witch character) -->
-        <div class="card" data-rarity="epic" onclick="openSkill(1)">
-          <div class="card-cost">2</div>
-          <img class="card-art" src="images/witch1-Photoroom.png" alt="CAD & Design"/>
-          <div class="card-name">CAD &amp; Design</div>
-          <div class="card-desc">Precision 3D engineering builds</div><br>
-          <div class="card-tap">&#9654; Tap to unlock</div>
+        <!-- Row 2: Royal-Blue Glossy Ribbon Bar with Numbered Slots & Golden Bookmark -->
+        <div class="deck-ribbon-bar">
+          <button type="button" class="ribbon-icon-btn" onclick="showDeckToast('Main Portfolio Battle Deck — 8 Cards')" aria-label="Deck options">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="ribbon-svg">
+              <rect x="4" y="5" width="16" height="3" rx="1.5"/>
+              <rect x="4" y="10.5" width="16" height="3" rx="1.5"/>
+              <rect x="4" y="16" width="16" height="3" rx="1.5"/>
+            </svg>
+          </button>
+
+          <div class="deck-slots-nav" role="tablist" aria-label="Deck slots">
+            <button type="button" class="deck-num-btn active" role="tab" aria-selected="true" onclick="selectDeckSlot(1, this)"><span>1</span></button>
+            <button type="button" class="deck-num-btn" role="tab" aria-selected="false" onclick="selectDeckSlot(2, this)"><span>2</span></button>
+            <button type="button" class="deck-num-btn" role="tab" aria-selected="false" onclick="selectDeckSlot(3, this)"><span>3</span></button>
+            <button type="button" class="deck-num-btn" role="tab" aria-selected="false" onclick="selectDeckSlot(4, this)"><span>4</span></button>
+            <button type="button" class="deck-num-btn" role="tab" aria-selected="false" onclick="selectDeckSlot(5, this)"><span>5</span></button>
+          </div>
+
+          <button type="button" class="ribbon-icon-btn deck-stack-btn" onclick="copyDeckSummary(this)" title="Copy Deck Summary" aria-label="Copy Deck Stack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="ribbon-svg">
+              <rect x="7" y="4" width="12" height="15" rx="2" fill="rgba(186,230,253,0.22)"/>
+              <path d="M4 7v11a2 2 0 0 0 2 2h9"/>
+            </svg>
+          </button>
         </div>
 
-        <!-- Card 3: Web Technologies — EPIC  | Image: images/card-bbd.png (Baby Dragon character) -->
-        <div class="card" data-rarity="epic" onclick="openSkill(2)">
-          <div class="card-cost">3</div>
-          <img class="card-art" src="images/bbd1-Photoroom.png" alt="Web Technologies"/>
-          <div class="card-name">Web Technologies</div>
-          <div class="card-desc">Frontline web warriors</div><br>
-          <div class="card-tap">&#9654; Tap to unlock</div>
+        <!-- Recessed Royal-Navy Deck Tray holding 8 card slots (4x2) -->
+        <div class="deck-tray">
+          <div class="cards-grid">
+
+            <!-- Slot 1: UI/UX Tools — EVOLUTION POD -->
+            <div class="deck-slot slot-pod-evo">
+              <div class="card skill-card-image evo-card" data-rarity="evo" role="button" tabindex="0" onclick="openSkill(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(0);}" aria-label="UI &amp; UX - Evolution Card">
+                <img class="card-portrait" src="images/deck-slot1-mk.webp" alt="UI &amp; UX — Evolved Mega Knight" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 15</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">3</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar elite">
+                  <span class="elite-gem left"></span>
+                  <span class="bar-text">Elite</span>
+                  <span class="elite-gem right"></span>
+                </div>
+                <div class="card-name-label">UI &amp; UX</div>
+              </div>
+            </div>
+
+            <!-- Slot 2: CAD & 3D — EVOLUTION POD -->
+            <div class="deck-slot slot-pod-evo">
+              <div class="card skill-card-image evo-card" data-rarity="evo" role="button" tabindex="0" onclick="openSkill(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(1);}" aria-label="CAD &amp; 3D - Evolution Card">
+                <img class="card-portrait" src="images/deck-slot2-bbd.webp" alt="CAD &amp; 3D — Evolved Baby Dragon" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 14</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">3</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar progress">
+                  <span class="upgrade-arrow">&#9650;</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 85%;"></div>
+                    <span class="bar-text">425/500</span>
+                  </div>
+                </div>
+                <div class="card-name-label">CAD &amp; 3D</div>
+              </div>
+            </div>
+
+            <!-- Slot 3: Web Technologies — HERO / CHAMPION GOLD POD -->
+            <div class="deck-slot slot-pod-hero">
+              <div class="card skill-card-image" data-rarity="champion" role="button" tabindex="0" onclick="openSkill(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(2);}" aria-label="Web Tech - Hero Card">
+                <img class="card-portrait" src="images/deck-slot3-hwiz.webp" alt="Web Tech — Hero Wizard" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 15</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">5</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar elite">
+                  <span class="elite-gem left"></span>
+                  <span class="bar-text">Elite</span>
+                  <span class="elite-gem right"></span>
+                </div>
+                <div class="card-name-label">Web Tech</div>
+              </div>
+            </div>
+
+            <!-- Slot 4: Backend & Database — RECESSED SLOT -->
+            <div class="deck-slot slot-recessed">
+              <div class="card skill-card-image" data-rarity="gold" role="button" tabindex="0" onclick="openSkill(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(3);}" aria-label="Backend &amp; DB - Skill Card">
+                <img class="card-portrait" src="images/deck-slot4-witch.webp" alt="Backend &amp; DB — Witch" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 14</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">4</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar progress">
+                  <span class="upgrade-arrow">&#9650;</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 70%;"></div>
+                    <span class="bar-text">350/500</span>
+                  </div>
+                </div>
+                <div class="card-name-label">Backend &amp; DB</div>
+              </div>
+            </div>
+
+            <!-- Slot 5: App & Systems Dev — RECESSED SLOT -->
+            <div class="deck-slot slot-recessed">
+              <div class="card skill-card-image" data-rarity="rare-copper" role="button" tabindex="0" onclick="openSkill(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(4);}" aria-label="App &amp; Systems Dev - Skill Card">
+                <img class="card-portrait" src="images/deck-slot5-sk.webp" alt="App &amp; Systems Dev — Skeleton King" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 14</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">4</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar progress">
+                  <span class="upgrade-arrow">&#9650;</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 90%;"></div>
+                    <span class="bar-text">450/500</span>
+                  </div>
+                </div>
+                <div class="card-name-label">App &amp; Sys</div>
+              </div>
+            </div>
+
+            <!-- Slot 6: Languages — RECESSED SLOT -->
+            <div class="deck-slot slot-recessed">
+              <div class="card skill-card-image" data-rarity="hex-silver" role="button" tabindex="0" onclick="openSkill(5)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(5);}" aria-label="Languages - Skill Card">
+                <img class="card-portrait" src="images/deck-slot6-mini.webp" alt="Languages — Mini P.E.K.K.A" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 15</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">5</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar elite">
+                  <span class="elite-gem left"></span>
+                  <span class="bar-text">Elite</span>
+                  <span class="elite-gem right"></span>
+                </div>
+                <div class="card-name-label">Languages</div>
+              </div>
+            </div>
+
+            <!-- Slot 7: Networking & InfoSec — RECESSED SLOT -->
+            <div class="deck-slot slot-recessed">
+              <div class="card skill-card-image" data-rarity="hex-silver" role="button" tabindex="0" onclick="openSkill(6)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(6);}" aria-label="Networking &amp; InfoSec - Skill Card">
+                <img class="card-portrait" src="images/deck-slot7-scarmy.webp" alt="Networking &amp; InfoSec — Skeleton Army" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 14</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">4</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar progress">
+                  <span class="upgrade-arrow">&#9650;</span>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 80%;"></div>
+                    <span class="bar-text">400/500</span>
+                  </div>
+                </div>
+                <div class="card-name-label">Networking &amp; InfoSec</div>
+              </div>
+            </div>
+
+            <!-- Slot 8: AI & ML — RECESSED SLOT -->
+            <div class="deck-slot slot-recessed">
+              <div class="card skill-card-image" data-rarity="slate-dormant" role="button" tabindex="0" onclick="openSkill(7)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkill(7);}" aria-label="AI &amp; ML - Skill Card">
+                <img class="card-portrait" src="images/deck-slot8-princess.webp" alt="AI &amp; ML — Princess" loading="lazy" decoding="async"/>
+                <div class="card-lvl-strip">Level 15</div>
+                <div class="elixir-drop">
+                  <svg viewBox="0 0 32 38" class="elixir-svg">
+                    <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                    <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+                  </svg>
+                  <span class="elixir-num">4</span>
+                </div>
+              </div>
+              <div class="slot-footer">
+                <div class="card-upgrade-bar elite">
+                  <span class="elite-gem left"></span>
+                  <span class="bar-text">Elite</span>
+                  <span class="elite-gem right"></span>
+                </div>
+                <div class="card-name-label">AI &amp; ML</div>
+              </div>
+            </div>
+
+          </div><!-- /.cards-grid -->
+        </div><!-- /.deck-tray -->
+
+        <!-- Authentic Battle Deck Footer Bar -->
+        <div class="deck-footer-bar">
+          <div class="deck-elixir-stat">
+            <div class="footer-elixir-icon">
+              <svg viewBox="0 0 32 38" class="elixir-svg-mini">
+                <path d="M16 2 C16 2 4 17 4 25 C4 31.6 9.4 37 16 37 C22.6 37 28 31.6 28 25 C28 17 16 2 16 2 Z" fill="url(#elixirGrad)" stroke="#38042b" stroke-width="2.5"/>
+                <path d="M16 5 C16 5 7 18 7 24 C7 28 9.5 32 14 34 C11 32 9 28 9 24 C9 18 16 7 16 5 Z" fill="url(#elixirGloss)"/>
+              </svg>
+            </div>
+            <div class="elixir-stat-text">
+              <span class="elixir-value"><span id="avgElixirVal">4.0</span></span>
+              <span class="elixir-label">Average Elixir</span>
+            </div>
+          </div>
+          <button type="button" class="deck-copy-btn" onclick="copyDeckSummary(this)" title="Copy entire 8-card Skill Deck to clipboard">
+            <svg class="copy-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="8" y="4" width="11" height="14" rx="2" fill="rgba(255,255,255,0.2)"/>
+              <path d="M5 8v10a2 2 0 0 0 2 2h9"/>
+            </svg>
+            <span>Copy Deck</span>
+          </button>
         </div>
 
-        <!-- Card 4: Backend & Database — HERO  | Image: images/card-hwiz.png (Holy Wizard character) -->
-        <div class="card" data-rarity="hero" onclick="openSkill(3)">
-          <div class="card-cost">4</div>
-          <img class="card-art" src="images/hwiz1-Photoroom.png" alt="Backend & Database"/>
-          <div class="card-name">Backend &amp; Database</div>
-          <div class="card-desc">Legendary defense layer</div><br>
-          <div class="card-tap">&#9654; Tap to unlock</div>
-        </div>
-
-        <!-- Card 5: App Development — CHAMPION  | Image: images/card-sk.png (Skeleton King character) -->
-        <div class="card" data-rarity="champion" onclick="openSkill(4)">
-          <div class="card-cost">5</div>
-          <img class="card-art" src="images/sk1-Photoroom.png" alt="App Development"/>
-          <div class="card-name">App Development</div>
-          <div class="card-desc">Mobile siege machines</div><br>
-          <div class="card-tap">&#9654; Tap to unlock</div>
-        </div>
-
-        <!-- Card 6: Languages — RARE  | Image: images/card-mini.png (Mini PEKKA character) -->
-        <div class="card" data-rarity="rare" onclick="openSkill(5)">
-          <div class="card-cost">6</div>
-          <img class="card-art" src="images/mini1-Photoroom.png" alt="Languages"/>
-          <div class="card-name">Languages</div>
-          <div class="card-desc">Versatile troops for any battle</div><br>
-          <div class="card-tap">&#9654; Tap to unlock</div>
-        </div>
-
-      </div>
+      </div><!-- /.battle-deck-panel -->
     </div>
   </section>
 
@@ -224,118 +809,293 @@
         <!-- Continuous vertical gold line running through all stops -->
         <div class="trophy-road-line"></div>
 
-        <!-- Stop 1: Arena 1 (clickable image) -->
-        <div class="road-stop" role="button" tabindex="0" aria-label="Arena 1: S.M.S English School" onkeydown="if(event.key==='Enter'||event.key===' '){openModal(0);}">
-          <img class="arena-thumb" src="images/arena1-Photoroom.png" alt="Arena 1" onclick="openModal(0)" style="cursor: pointer;"/>
+        <!-- Stop 1: Arena 1 (Training Camp) -->
+        <div class="road-stop" role="button" tabindex="0" aria-label="Arena 1: Training Camp — S.M.S English Medium School" onclick="openModal(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(0);}">
+          <span class="road-stop-badge">Arena 1 &middot; Training Camp</span>
+          <img class="arena-thumb" src="images/arena-1.webp" alt="Arena 1 — Training Camp" loading="lazy" decoding="async"/>
         </div>
 
-        <!-- Stop 2: Arena 4 (clickable image) -->
-        <div class="road-stop" role="button" tabindex="0" aria-label="Arena 4: S.M.S Pre-University" onkeydown="if(event.key==='Enter'||event.key===' '){openModal(1);}">
-          <img class="arena-thumb" src="images/arena2-Photoroom.png" alt="Arena 4" onclick="openModal(1)" style="cursor: pointer;"/>
+        <!-- Stop 2: Arena 4 (Serenity Peak) -->
+        <div class="road-stop" role="button" tabindex="0" aria-label="Arena 4: Serenity Peak — S.M.S Pre-University College" onclick="openModal(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(1);}">
+          <span class="road-stop-badge">Arena 4 &middot; Serenity Peak</span>
+          <img class="arena-thumb" src="images/arena-2.webp" alt="Arena 4 — Serenity Peak" loading="lazy" decoding="async"/>
         </div>
 
-        <!-- Stop 3: Arena 9 (clickable image) -->
-        <div class="road-stop" role="button" tabindex="0" aria-label="Arena 9: DR.NSAM College" onkeydown="if(event.key==='Enter'||event.key===' '){openModal(2);}">
-          <img class="arena-thumb" src="images/arena3-Photoroom.png" alt="Arena 9" onclick="openModal(2)" style="cursor: pointer;"/>
+        <!-- Stop 3: Arena 9 (Royal Arena) -->
+        <div class="road-stop" role="button" tabindex="0" aria-label="Arena 9: Royal Arena — Dr. N.S.A.M First Grade College" onclick="openModal(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(2);}">
+          <span class="road-stop-badge">Arena 9 &middot; Royal Arena</span>
+          <img class="arena-thumb" src="images/arena-3.webp" alt="Arena 9 — Royal Arena" loading="lazy" decoding="async"/>
         </div>
 
-        <!-- "To Be Continued..." cloud at the end of the road -->
-        <div class="tbc-wrap">
-          <div class="tbc-line-ext"></div>
-          <div class="tbc-cloud">
-            <span class="tbc-text">To Be Continued...</span>
-          </div>
-        </div>
+      </div><!-- /.trophy-road -->
+    </div><!-- /.container -->
 
+    <!-- ── ATMOSPHERIC CLOUDS → DEEP SPACE TRANSITION ── -->
+    <div class="cloud-space-transition" aria-label="To Be Continued transition to deep space">
+      <!-- Golden Line Beacon entering clouds -->
+      <div class="tbc-line-connector">
+        <div class="tbc-beacon"></div>
       </div>
+
+      <!-- Prominent "To Be Continued..." Showcase -->
+      <div class="tbc-showcase">
+        <div class="tbc-celestial-halo"></div>
+        <div class="stardust-motes">
+          <span class="mote m1">✦</span>
+          <span class="mote m2">★</span>
+          <span class="mote m3">✦</span>
+          <span class="mote m4">★</span>
+          <span class="mote m5">✦</span>
+        </div>
+        <div class="tbc-title-wrap">
+          <h3 class="tbc-hero-text">To Be Continued...</h3>
+          <p class="tbc-hero-sub">The Arena Ascends to the Heavens</p>
+        </div>
+      </div>
+
+      <!-- Multi-Layered Billowing Cloud Bank (3 Parallax Drift Layers) -->
+      <div class="clouds-backdrop">
+        <!-- Layer 1: Deep Indigo Undersides -->
+        <svg class="cloud-layer layer-deep" viewBox="0 0 2880 280" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cloudDeepGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2d1b69" stop-opacity="0.88"/>
+              <stop offset="40%" stop-color="#191040" stop-opacity="0.96"/>
+              <stop offset="100%" stop-color="#090d24"/>
+            </linearGradient>
+          </defs>
+          <path d="M 0,140 C 180,70 320,80 480,120 C 640,160 760,90 920,80 C 1080,70 1220,130 1440,140 C 1620,70 1760,80 1920,120 C 2080,160 2200,90 2360,80 C 2520,70 2660,130 2880,140 L 2880,280 L 0,280 Z" fill="url(#cloudDeepGrad)"/>
+        </svg>
+
+        <!-- Layer 2: Twilight Blue-Violet Mid-Clouds -->
+        <svg class="cloud-layer layer-mid" viewBox="0 0 2880 280" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cloudMidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1" stop-opacity="0.55"/>
+              <stop offset="35%" stop-color="#312e81" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#090d24"/>
+            </linearGradient>
+          </defs>
+          <path d="M 0,170 C 200,110 340,120 500,160 C 660,200 780,130 960,110 C 1140,90 1280,150 1440,170 C 1640,110 1780,120 1940,160 C 2100,200 2220,130 2400,110 C 2580,90 2720,150 2880,170 L 2880,280 L 0,280 Z" fill="url(#cloudMidGrad)"/>
+        </svg>
+
+        <!-- Layer 3: Moonlight Silver-White Billowing Tops -->
+        <svg class="cloud-layer layer-front" viewBox="0 0 2880 280" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="cloudFrontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+              <stop offset="25%" stop-color="#c7d2fe" stop-opacity="0.75"/>
+              <stop offset="65%" stop-color="#4338ca" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+            <filter id="softCloudGlow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="-4" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.45"/>
+            </filter>
+          </defs>
+          <path d="M 0,200 C 140,150 260,140 420,180 C 580,220 700,160 880,150 C 1060,140 1240,190 1440,200 C 1580,150 1700,140 1860,180 C 2020,220 2140,160 2320,150 C 2500,140 2680,190 2880,200 L 2880,280 L 0,280 Z" fill="url(#cloudFrontGrad)" filter="url(#softCloudGlow)"/>
+        </svg>
+      </div>
+
+      <!-- Deep Space Skyway (Nebulas, Starfield & Shooting Star) -->
+      <div class="deep-space-skyway">
+        <div class="nebula-purple"></div>
+        <div class="nebula-cyan"></div>
+        <div class="starfield-static"></div>
+        <div class="starfield-twinkle">
+          <div class="star-sparkle s1">✦</div>
+          <div class="star-sparkle s2">★</div>
+          <div class="star-sparkle s3">✦</div>
+          <div class="star-sparkle s4">★</div>
+          <div class="star-sparkle s5">✦</div>
+          <div class="star-sparkle s6">★</div>
+        </div>
+        <div class="shooting-star"></div>
+      </div>
+    </div><!-- /.cloud-space-transition -->
+  </section>
+
+  <!-- ── BATTLE LOG (Projects) — Floating in Deep Space ── -->
+  <section id="projects" class="deep-space-section">
+    <div class="space-ambient-bg" aria-hidden="true">
+      <div class="space-nebula-left"></div>
+      <div class="space-nebula-right"></div>
+      <div class="starfield-static"></div>
+    </div>
+    <div class="container" style="position: relative; z-index: 2;">
+      <h2 class="section-title">Battle Log</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Verified builds, prototypes &amp; concepts in the arena</p>
+
+      <!-- Clash-Styled Category Filter Tabs -->
+      <div class="battle-filters" role="tablist" aria-label="Filter projects by category">
+        <button type="button" class="battle-filter-btn active" role="tab" aria-selected="true" data-filter="main" onclick="filterProjects('main', this)">
+          Main Battles <span class="filter-count" id="count-main">6</span>
+        </button>
+        <button type="button" class="battle-filter-btn" role="tab" aria-selected="false" data-filter="prototype" onclick="filterProjects('prototype', this)">
+          Prototypes <span class="filter-count" id="count-prototype">2</span>
+        </button>
+        <button type="button" class="battle-filter-btn" role="tab" aria-selected="false" data-filter="concept" onclick="filterProjects('concept', this)">
+          Concepts <span class="filter-count" id="count-concept">3</span>
+        </button>
+        <button type="button" class="battle-filter-btn" role="tab" aria-selected="false" data-filter="all" onclick="filterProjects('all', this)">
+          All <span class="filter-count" id="count-all">11</span>
+        </button>
+      </div>
+
+      <!-- Data-driven Deep-Space Project Cards -->
+      <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- ── BATTLE LOG (Projects) ── -->
-  <section id="projects" class="section-panel">
-    <div class="container">
-      <h2 class="section-title">Battle Log</h2>
+  <!-- ── LEAGUE BATTLE (Industry Internship Experience) ── -->
+  <section id="internship" class="league-section">
+    <div class="space-ambient-bg league-ambient" aria-hidden="true">
+      <div class="league-glow-gold"></div>
+      <div class="league-glow-emerald"></div>
+      <div class="starfield-static"></div>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <h2 class="section-title">League Battle</h2>
       <div class="divider"></div>
-      <p class="section-sub">Recent victories in the arena</p>
+      <p class="section-sub">Pro Arena &middot; Industry Internship Experience</p>
 
-      <div class="projects-grid">
-
-        <!-- Project 1 -->
-        <div class="project-card">
-          <div class="project-header">
-            <div class="project-icon">&#128722;</div>
-            <div>
-              <div class="project-name">E-Commerce Platform</div>
-              <div class="project-type">Full Stack &middot; Web App</div>
-            </div>
+      <!-- Featured League Banner Card -->
+      <div class="league-banner">
+        <div class="league-banner-left">
+          <div class="league-logo-medallion" aria-hidden="true">
+            <img src="images/logo-royal-consultants.webp" alt="Royal Consultants Logo" class="league-logo-img" loading="lazy" decoding="async"/>
           </div>
-          <div class="project-body">
-            <p class="project-desc">A fully featured online store with real-time inventory, payment integration, and an admin dashboard.</p>
-            <div class="project-tags">
-              <span class="tag">React</span><span class="tag">Node.js</span>
-              <span class="tag">Stripe</span><span class="tag">MongoDB</span>
+          <div class="league-banner-info">
+            <div class="league-pill-row">
+              <span class="status-pill status-active">Completed &middot; Certified</span>
+              <span class="league-duration-pill">Duration: 2 Months</span>
+              <span class="league-rank-pill">Path of Legends</span>
             </div>
-          </div>
-          <!-- Crown ratings | Image: images/crown.png (CR gold crown) -->
-          <div class="crown-row">
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <span class="crown-label">TRIPLE CROWN</span>
+            <h3 class="league-role-title">UI/UX &amp; Graphic Designer Intern</h3>
+            <div class="league-org-line">
+              <strong>Royal Consultants</strong> <span class="league-org-div">&middot;</span> <span>Division of Durar Masagh Group of Companies, KSA</span>
+            </div>
+            <div class="league-meta-line">
+              <span>May 10, 2026 &ndash; July 10, 2026</span>
+              <span class="league-dot">&bull;</span>
+              <span>Udupi, India / Riyadh, KSA</span>
+            </div>
+            <p class="league-banner-summary">
+              Contributed across live commercial web platforms, enterprise AI deployment, corporate rebranding, role-based ERP/rental dashboards, and IT support for Durar Masagh Group and Royal Consultants.
+            </p>
           </div>
         </div>
-
-        <!-- Project 2 -->
-        <div class="project-card">
-          <div class="project-header">
-            <div class="project-icon">&#129302;</div>
-            <div>
-              <div class="project-name">AI Study Assistant</div>
-              <div class="project-type">AI &middot; Python &middot; LLM</div>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-desc">Intelligent study companion generating summaries, flashcards, and quizzes from uploaded notes and PDFs.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span><span class="tag">LLM API</span>
-              <span class="tag">FastAPI</span><span class="tag">React</span>
-            </div>
-          </div>
-          <!-- Crown ratings | Image: images/crown.png -->
-          <div class="crown-row">
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <img class="crown-img off" src="images/crown_new-Photoroom.png" alt="crown"/>
-            <span class="crown-label">DOUBLE CROWN</span>
-          </div>
+        <div class="league-banner-cta">
+          <button type="button" class="cr-btn league-cert-btn" onclick="scrollToCertificate('certRoyalCard')">
+            View Certificate &#8595;
+          </button>
         </div>
-
-        <!-- Project 3 -->
-        <div class="project-card">
-          <div class="project-header">
-            <div class="project-icon">&#128202;</div>
-            <div>
-              <div class="project-name">Real-Time Dashboard</div>
-              <div class="project-type">Data &middot; Visualization</div>
-            </div>
-          </div>
-          <div class="project-body">
-            <p class="project-desc">Live analytics with WebSocket streams, interactive charts, and role-based access for enterprise teams.</p>
-            <div class="project-tags">
-              <span class="tag">Next.js</span><span class="tag">WebSocket</span>
-              <span class="tag">PostgreSQL</span><span class="tag">Chart.js</span>
-            </div>
-          </div>
-          <!-- Crown ratings | Image: images/crown.png -->
-          <div class="crown-row">
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <img class="crown-img"     src="images/crown_new-Photoroom.png" alt="crown"/>
-            <span class="crown-label">TRIPLE CROWN</span>
-          </div>
-        </div>
-
       </div>
+
+      <!-- 3 Live Commercial Mission Cards -->
+      <div class="missions-grid">
+
+        <!-- Mission 1: Durar AI -->
+        <article class="mission-card">
+          <div class="mission-head">
+            <div class="mission-badge-wrap">
+              <span class="mission-num-pill">Mission 01</span>
+              <span class="proprietary-pill">Enterprise &middot; Proprietary</span>
+            </div>
+            <h4 class="mission-title">Durar AI <span class="mission-domain">(durar.ai)</span></h4>
+            <div class="mission-subtitle">Enterprise AI Platform &middot; Full Lifecycle &amp; Cloud</div>
+          </div>
+          <p class="mission-desc">
+            Led complete UI/UX design and corporate branding; customized frontend components and auth workflows; managed version control with GitHub, containerized with Docker, deployed on AWS EC2, and configured domain/DNS/SSL via cPanel.
+          </p>
+          <div class="mission-tags">
+            <span class="tag">UI/UX</span>
+            <span class="tag">Docker</span>
+            <span class="tag">AWS EC2</span>
+            <span class="tag">cPanel</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </article>
+
+        <!-- Mission 2: Royal Consultants Website -->
+        <article class="mission-card">
+          <div class="mission-head">
+            <div class="mission-badge-wrap">
+              <span class="mission-num-pill">Mission 02</span>
+              <span class="proprietary-pill">Enterprise &middot; Proprietary</span>
+            </div>
+            <h4 class="mission-title">Royal Consultants Website <span class="mission-domain">(royalconsultants.com)</span></h4>
+            <div class="mission-subtitle">First Developer &amp; UI/UX Designer &middot; Corporate Platform</div>
+          </div>
+          <p class="mission-desc">
+            Handled requirement analysis, information architecture, and responsive Base44 build; integrated Google Auth &amp; OTP login/registration, slide-in user drawer, real-time Project Tracker, Inquiry modules, and Admin CMS.
+          </p>
+          <div class="mission-tags">
+            <span class="tag">Base44</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Google Auth &amp; OTP</span>
+            <span class="tag">Admin CMS</span>
+            <span class="tag">QA</span>
+          </div>
+        </article>
+
+        <!-- Mission 3: DMCC Contracting & Rental System -->
+        <article class="mission-card">
+          <div class="mission-head">
+            <div class="mission-badge-wrap">
+              <span class="mission-num-pill">Mission 03</span>
+              <span class="proprietary-pill">Enterprise &middot; Proprietary</span>
+            </div>
+            <h4 class="mission-title">DMCC Contracting &amp; Rental System</h4>
+            <div class="mission-subtitle">Enterprise Operations &middot; Role-Based Dashboards</div>
+          </div>
+          <p class="mission-desc">
+            Mapped contracting and equipment rental workflows across departments; designed 3-tier role-based dashboard interfaces (Administrator Dashboard, Client Portal, Supplier Portal) plus fleet/crane booking modules.
+          </p>
+          <div class="mission-tags">
+            <span class="tag">Workflow Architecture</span>
+            <span class="tag">RBAC Dashboards</span>
+            <span class="tag">Figma</span>
+            <span class="tag">UX Design</span>
+          </div>
+        </article>
+
+      </div><!-- /.missions-grid -->
+
+      <!-- Corporate Rebranding & Industry Operations Strip -->
+      <div class="league-ops-strip">
+        <div class="ops-columns">
+          <div class="ops-block">
+            <h4 class="ops-heading">Durar Masagh 20-Year Rebrand</h4>
+            <p class="ops-text">
+              Company profiles, employee IDs, NFC/business cards, email signatures, presentation decks, logo reveal mockups, and 300+ social/product creatives across Durar Masagh, Najd Scaffolding, and Asas Al-Daam.
+            </p>
+          </div>
+          <div class="ops-block">
+            <h4 class="ops-heading">Enterprise Tooling &amp; IT</h4>
+            <p class="ops-text">
+              Frappe ERP onboarding/setup, digital asset library architecture, and technical troubleshooting.
+            </p>
+          </div>
+        </div>
+        <div class="ops-tools-row">
+          <span class="ops-tools-label">Tools &amp; Infrastructure:</span>
+          <div class="ops-chips">
+            <span class="ops-chip">Figma</span>
+            <span class="ops-chip">Adobe Photoshop</span>
+            <span class="ops-chip">Adobe Illustrator</span>
+            <span class="ops-chip">Canva</span>
+            <span class="ops-chip">Base44</span>
+            <span class="ops-chip">Frappe ERP</span>
+            <span class="ops-chip">Docker</span>
+            <span class="ops-chip">AWS (EC2)</span>
+            <span class="ops-chip">cPanel</span>
+            <span class="ops-chip">GitHub</span>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -344,16 +1104,32 @@
     <div class="container">
       <h2 class="section-title">Certifications</h2>
       <div class="divider"></div>
-      <p class="section-sub">Verified achievements unlocked</p>
+      <p class="section-sub">Verified achievements unlocked &mdash; click any certificate to view</p>
 
-      <!-- 2 per row (default), 3 per row when zoomed out (≥1100px) -->
+      <!-- Balanced 3x2 grid on desktop (>=1100px), 2 cols tablet, 1 col mobile -->
       <div class="certs-grid">
 
-        <!-- Cert 1 | Image: images/cert-figma.jpg (Figma UI UX Design Advanced — Udemy) -->
-        <div class="cert-card">
+        <!-- Cert 1: Royal Consultants Internship Certificate (Page 3 Extracted) -->
+        <div class="cert-card is-portrait-cert" id="certRoyalCard" role="button" tabindex="0" onclick="openCertLightbox(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCertLightbox(0);}" aria-label="View Royal Consultants Internship Certificate">
           <div class="cert-badge">Verified</div>
           <div class="cert-img-wrap">
-            <img src="images/uiux.png" alt="Figma UI UX Design Advanced" class="cert-img"/>
+            <img src="images/cert-royal-internship.webp" alt="Royal Consultants Internship Certificate — Sardar Fariss Hasan" class="cert-img" loading="lazy" decoding="async"/>
+          </div>
+          <div class="cert-body">
+            <div class="cert-platform">Royal Consultants &bull; Durar Masagh Group</div>
+            <div class="cert-title">UI/UX &amp; Graphic Design Internship</div>
+            <div class="cert-meta">
+              <div class="cert-meta-item">Duration: <span>May 10 – Jul 10, 2026</span></div>
+              <div class="cert-meta-item">Issued: <span>Jul 10, 2026</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cert 2: Figma UI UX Design Advanced (Udemy) -->
+        <div class="cert-card" role="button" tabindex="0" onclick="openCertLightbox(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCertLightbox(1);}" aria-label="View Figma UI UX Design Advanced Certificate">
+          <div class="cert-badge">Verified</div>
+          <div class="cert-img-wrap">
+            <img src="images/cert-figma-uiux.webp" alt="Figma UI UX Design Advanced" class="cert-img" loading="lazy" decoding="async"/>
           </div>
           <div class="cert-body">
             <div class="cert-platform">Udemy</div>
@@ -366,27 +1142,11 @@
           </div>
         </div>
 
-        <!-- Cert 2 | Image: images/cert-meta.jpg (Meta Front-End Developer — Coursera) -->
-        <div class="cert-card">
+        <!-- Cert 3: Intro to Security Principles in Cloud Computing (Coursera / Google Cloud) -->
+        <div class="cert-card" role="button" tabindex="0" onclick="openCertLightbox(2)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCertLightbox(2);}" aria-label="View Google Cloud Security Principles Certificate">
           <div class="cert-badge">Verified</div>
           <div class="cert-img-wrap">
-            <img src="images/farfrnt.png" alt="Meta Front-End Developer" class="cert-img"/>
-          </div>
-          <div class="cert-body">
-            <div class="cert-platform">Coursera &bull; Meta</div>
-            <div class="cert-title">Meta Front-End Developer</div>
-            <div class="cert-meta">
-              <div class="cert-meta-item">Courses: <span>9 — React, HTML/CSS, JS</span></div>
-              <div class="cert-meta-item">Date: <span>Dec. 25, 2025</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cert 3 | Image: images/cert-google-cloud.jpg (Google Cloud Security — Coursera) -->
-        <div class="cert-card">
-          <div class="cert-badge">Verified</div>
-          <div class="cert-img-wrap">
-            <img src="images/principles.jpeg" alt="Intro to Security Principles in Cloud Computing" class="cert-img"/>
+            <img src="images/cert-google-cloud.webp" alt="Intro to Security Principles in Cloud Computing" class="cert-img" loading="lazy" decoding="async"/>
           </div>
           <div class="cert-body">
             <div class="cert-platform">Coursera &bull; Google Cloud</div>
@@ -398,11 +1158,27 @@
           </div>
         </div>
 
-        <!-- Cert 4 | Image: images/cert-cybersecurity.jpg (Foundations of Cybersecurity — Coursera) -->
-        <div class="cert-card">
+        <!-- Cert 4: Meta Front-End Developer (Coursera) -->
+        <div class="cert-card" role="button" tabindex="0" onclick="openCertLightbox(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCertLightbox(3);}" aria-label="View Meta Front-End Developer Certificate">
           <div class="cert-badge">Verified</div>
           <div class="cert-img-wrap">
-            <img src="images/fundamentals.jpeg" alt="Foundations of Cybersecurity" class="cert-img"/>
+            <img src="images/cert-meta-frontend.webp" alt="Meta Front-End Developer" class="cert-img" loading="lazy" decoding="async"/>
+          </div>
+          <div class="cert-body">
+            <div class="cert-platform">Coursera &bull; Meta</div>
+            <div class="cert-title">Meta Front-End Developer</div>
+            <div class="cert-meta">
+              <div class="cert-meta-item">Courses: <span>9 — React, HTML/CSS, JS</span></div>
+              <div class="cert-meta-item">Date: <span>Dec. 25, 2025</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cert 5: Foundations of Cybersecurity (Coursera / Google) -->
+        <div class="cert-card" role="button" tabindex="0" onclick="openCertLightbox(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCertLightbox(4);}" aria-label="View Google Foundations of Cybersecurity Certificate">
+          <div class="cert-badge">Verified</div>
+          <div class="cert-img-wrap">
+            <img src="images/cert-google-cyber.webp" alt="Foundations of Cybersecurity" class="cert-img" loading="lazy" decoding="async"/>
           </div>
           <div class="cert-body">
             <div class="cert-platform">Coursera &bull; Google</div>
@@ -414,7 +1190,7 @@
           </div>
         </div>
 
-        <!-- Cert 5: "More to Come" placeholder -->
+        <!-- Cert 6: "More to Come" placeholder -->
         <div class="cert-card cert-more">
           <div class="cert-more-inner">
             <div class="cert-more-plus">+</div>
@@ -432,53 +1208,18 @@
     <div class="container">
       <h2 class="section-title">My Blog</h2>
       <div class="divider"></div>
-      <p class="section-sub">Thoughts from the arena</p>
+      <p class="section-sub">Engineering notes &amp; architecture deep dives from the arena</p>
 
-      <div class="blog-grid">
-
-        <div class="blog-card">
-          <div class="blog-img-wrap">
-            <div class="blog-img-placeholder blog-img-1"></div>
-          </div>
-          <div class="blog-body">
-            <div class="blog-tag">UI/UX Design</div>
-            <div class="blog-title">Why Figma Changed How I Design Forever</div>
-            <div class="blog-date">Coming Soon</div>
-            <div class="blog-excerpt">Exploring how modern design tools unlock creativity faster than ever before...</div>
-            <div class="blog-read-more">Read More</div>
-          </div>
+      <div class="blog-carousel-shell" id="blogCarouselShell" aria-label="Featured engineering articles slideshow">
+        <div class="blog-carousel-viewport" id="blogViewport">
+          <div class="blog-carousel-track" id="blogTrack"></div>
         </div>
 
-        <div class="blog-card">
-          <div class="blog-img-wrap">
-            <div class="blog-img-placeholder blog-img-2"></div>
-          </div>
-          <div class="blog-body">
-            <div class="blog-tag">Web Development</div>
-            <div class="blog-title">My Journey Learning React as a BCA Student</div>
-            <div class="blog-date">Coming Soon</div>
-            <div class="blog-excerpt">From zero to building real components — the roadmap that worked for me...</div>
-            <div class="blog-read-more">Read More</div>
-          </div>
+        <div class="blog-cta-wrap">
+          <a href="blog/index.html" class="cr-btn hero-btn hero-btn-gold blog-explore-btn">
+            Explore All 9 Articles &rarr;
+          </a>
         </div>
-
-        <div class="blog-card">
-          <div class="blog-img-wrap">
-            <div class="blog-img-placeholder blog-img-3"></div>
-          </div>
-          <div class="blog-body">
-            <div class="blog-tag">Cybersecurity</div>
-            <div class="blog-title">What I Learned from Google Cybersecurity on Coursera</div>
-            <div class="blog-date">Coming Soon</div>
-            <div class="blog-excerpt">Key takeaways from completing the Foundations of Cybersecurity course...</div>
-            <div class="blog-read-more">Read More</div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="blog-coming-soon-banner">
-        <div class="blog-cs-text">Articles dropping soon. Stay in the arena!</div>
       </div>
     </div>
   </section>
@@ -492,9 +1233,9 @@
 
       <div class="chest-wrap">
         <p class="chest-hint">A legendary chest awaits &mdash; open it!</p>
-        <!-- Image: images/chest.png (gold & blue CR-style chest, click to open contact popup) -->
+        <!-- Image: images/contact-chest.webp (gold & blue CR-style chest, click to open contact popup) -->
         <button class="chest-btn" onclick="openChest()" aria-label="Open chest">
-          <img class="chest-img" src="images/c-chest.png" alt="Contact Chest"/>
+          <img class="chest-img" src="images/contact-chest.webp" alt="Contact Chest" loading="lazy" decoding="async"/>
         </button>
         <p class="chest-sub">Click the chest to unlock my contacts</p>
       </div>

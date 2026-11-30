@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thoughts From the Arena — Engineering Blog Hub | Sardar Fariss Hasan</title>
+  <meta name="description" content="Engineering deep dives, internship lessons, and system architecture logs by Sardar Fariss Hasan — covering ICARUS 2.0, LAM, Durar AI, Royal Consultants, Nomad, Bella, MotionMouse, ALTIORA, and prototypes."/>
+  <meta name="author" content="Sardar Fariss Hasan"/>
+  <meta name="theme-color" content="#0a0720"/>
+  <link rel="icon" href="../favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Thoughts From the Arena — Engineering Blog Hub | Sardar Fariss Hasan"/>
+  <meta property="og:description" content="Engineering deep dives, internship lessons, and system architecture logs by Sardar Fariss Hasan — covering ICARUS 2.0, LAM, Durar AI, Royal Consultants, Nomad, Bella, MotionMouse, ALTIORA, and prototypes."/>
+  <meta property="og:image" content="../images/og-preview.jpg"/>
+  <meta property="og:url" content="https://aexght.github.io/portfolio/blog/index.html"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Thoughts From the Arena — Engineering Blog Hub | Sardar Fariss Hasan"/>
+  <meta name="twitter:description" content="Engineering deep dives, internship lessons, and system architecture logs by Sardar Fariss Hasan — covering ICARUS 2.0, LAM, Durar AI, Royal Consultants, Nomad, Bella, MotionMouse, ALTIORA, and prototypes."/>
+  <meta name="twitter:image" content="../images/og-preview.jpg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="blog.css"/>
+</head>
+<body>
+
+<div class="arena-bg">
+  <img src="../images/bg-arena-wall.webp" alt="" class="blog-bg-img"/>
+  <div class="arena-overlay"></div>
+</div>
+
+<header class="blog-topbar">
+  <div class="blog-topbar-actions">
+    <a href="../index.html#blog" class="cr-pill-btn cr-pill-blue blog-back-btn">
+      <span>&larr; Back to Arena</span>
+    </a>
+  </div>
+  <div class="blog-topbar-meta">
+    <span class="blog-topbar-badge">ARENA BLOG HUB</span>
+    <span class="blog-topbar-time">9 Articles</span>
+  </div>
+</header>
+
+<main class="hub-main">
+  <header class="hub-hero">
+    <div class="hub-kicker">Sardar Fariss Hasan &middot; Field Codex</div>
+    <h1 class="hub-title">Thoughts From the Arena</h1>
+    <p class="hub-sub">Engineering Deep Dives, Internship Lessons &amp; Architecture Logs</p>
+
+    <div class="hub-filter-bar" role="tablist" aria-label="Filter articles by category">
+      <button type="button" class="hub-filter-btn active" role="tab" aria-selected="true" data-filter="all" onclick="filterHub('all', this)">All (9)</button>
+      <button type="button" class="hub-filter-btn" role="tab" aria-selected="false" data-filter="ai-ml" onclick="filterHub('ai-ml', this)">AI &amp; ML (3)</button>
+      <button type="button" class="hub-filter-btn" role="tab" aria-selected="false" data-filter="internship-web" onclick="filterHub('internship-web', this)">Internship &amp; Web (3)</button>
+      <button type="button" class="hub-filter-btn" role="tab" aria-selected="false" data-filter="systems-proto" onclick="filterHub('systems-proto', this)">Systems &amp; Prototypes (3)</button>
+    </div>
+  </header>
+
+  <section class="hub-grid" id="hubGrid" aria-live="polite">
+
+    <!-- 1. ICARUS 2.0 (AI & ML) -->
+    <article class="blog-card" data-category="ai-ml">
+      <div class="blog-banner blog-banner-rag">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">AI Engineering &middot; RAG</span>
+          <span class="blog-read-time">6 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <rect x="12" y="16" width="32" height="44" rx="5" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
+            <line x1="19" y1="28" x2="37" y2="28" stroke="#e9d5ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="19" y1="37" x2="35" y2="37" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="19" y1="46" x2="31" y2="46" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M46 38h18m0 0-5-5m5 5-5 5" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="88" cy="38" r="21" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <path d="M80 38l5 5 11-11" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="26" y="70" width="68" height="14" rx="7" fill="#0f172a" stroke="#c084fc" stroke-width="1.8"/>
+            <circle cx="38" cy="77" r="3" fill="#fde047"/>
+            <line x1="46" y1="77" x2="82" y2="77" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">Why I Kept Structured RAG Off by Default in ICARUS 2.0</h2>
+        <p class="blog-excerpt">Building a hybrid BM25 + OCR study engine&mdash;and what 117 regression tests, paired statistical audits, and blinded human reviews taught me about honest ML evaluation.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">FastAPI</span>
+          <span class="blog-stack-chip">Hybrid BM25</span>
+          <span class="blog-stack-chip">pypdfium2 &amp; OCR</span>
+        </div>
+        <a href="icarus-structured-rag.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 2. LAM (AI & ML) -->
+    <article class="blog-card" data-category="ai-ml">
+      <div class="blog-banner blog-banner-sec">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">ML Cybersecurity</span>
+          <span class="blog-read-time">5 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <path d="M60 12 92 24v22c0 20-13.5 34.5-32 40-18.5-5.5-32-20-32-40V24l32-12Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="48" cy="42" r="3.5" fill="#4ade80"/>
+            <circle cx="62" cy="36" r="3.5" fill="#4ade80"/>
+            <circle cx="58" cy="52" r="3.5" fill="#4ade80"/>
+            <circle cx="74" cy="46" r="4.5" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>
+            <path d="M36 62c8-8 16-6 24-10 8-4 14-14 22-8" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+            <circle cx="74" cy="46" r="10" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">Beyond Static Rules: Training LAM on 112,131 Login Events</h2>
+        <p class="blog-excerpt">How I engineered 20 behavioral features and swept ~138 Isolation Forest hyperparameter configurations across random, user-level, and temporal splits.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">Scikit-learn</span>
+          <span class="blog-stack-chip">Isolation Forest</span>
+          <span class="blog-stack-chip">Security ML</span>
+        </div>
+        <a href="lam-isolation-forest.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 3. ALTIORA (AI & ML) -->
+    <article class="blog-card" data-category="ai-ml">
+      <div class="blog-banner blog-banner-rag">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">AI &amp; ML &middot; EdTech</span>
+          <span class="blog-read-time">5 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <circle cx="60" cy="46" r="26" fill="#0f172a" stroke="#fde047" stroke-width="2.4"/>
+            <polygon points="73,33 64,53 45,61 54,41" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+            <circle cx="60" cy="46" r="4" fill="#fde047"/>
+            <path d="M60 14v8M60 70v8M28 46h8M84 46h8" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">Guiding Without Dictating: Student-First Thinking Behind ALTIORA</h2>
+        <p class="blog-excerpt">Why academic recommendation systems should illuminate career pathways instead of locking students into boxes&mdash;shaped by my own Commerce-to-BCA pivot.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">Decision Support</span>
+          <span class="blog-stack-chip">Python ML</span>
+          <span class="blog-stack-chip">Student-First UX</span>
+        </div>
+        <a href="altiora-student-first-ml.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 4. Durar AI (Internship & Web) -->
+    <article class="blog-card" data-category="internship-web">
+      <div class="blog-banner blog-banner-cloud">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">Internship &middot; Cloud</span>
+          <span class="blog-read-time">5 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <rect x="18" y="34" width="36" height="30" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2.3"/>
+            <rect x="26" y="42" width="8" height="8" rx="1.5" fill="#60a5fa"/>
+            <rect x="38" y="42" width="8" height="8" rx="1.5" fill="#60a5fa"/>
+            <path d="M58 49h18" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M78 58h20a10 10 0 0 0 1.5-19.9 14 14 0 0 0-27-3.4A11 11 0 0 0 78 58Z" fill="#0f172a" stroke="#fde047" stroke-width="2.3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">From Figma to AWS EC2: Shipping Durar AI in Docker</h2>
+        <p class="blog-excerpt">Taking an enterprise AI platform from UI/UX rebranding and auth customization through GitHub version control, Docker containerization, AWS EC2, and cPanel SSL.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">Docker</span>
+          <span class="blog-stack-chip">AWS EC2</span>
+          <span class="blog-stack-chip">cPanel &amp; SSL</span>
+        </div>
+        <a href="durar-ai-docker-aws.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 5. DMCC RBAC Dashboards (Internship & Web) -->
+    <article class="blog-card" data-category="internship-web">
+      <div class="blog-banner blog-banner-uiux">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">Internship &middot; UI/UX</span>
+          <span class="blog-read-time">5 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <rect x="39" y="14" width="42" height="22" rx="6" fill="#0f172a" stroke="#fde047" stroke-width="2.2"/>
+            <path d="M60 36v12m0 0H31v10m29-10h29v10" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="14" y="58" width="34" height="22" rx="6" fill="#0f172a" stroke="#4ade80" stroke-width="2.2"/>
+            <rect x="72" y="58" width="34" height="22" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">Designing 3-Tier Role-Based Dashboards for Enterprise Rentals</h2>
+        <p class="blog-excerpt">How mapping contracting and fleet workflows led to clean Administrator, Client, and Supplier portals for the DMCC Contracting &amp; Rental Management System.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">RBAC Dashboards</span>
+          <span class="blog-stack-chip">Figma</span>
+          <span class="blog-stack-chip">Workflow UX</span>
+        </div>
+        <a href="dmcc-rbac-dashboards.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 6. Royal Consultants First Dev (Internship & Web) -->
+    <article class="blog-card" data-category="internship-web">
+      <div class="blog-banner blog-banner-cloud">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">Internship &middot; Web</span>
+          <span class="blog-read-time">6 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <rect x="18" y="18" width="84" height="60" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.3"/>
+            <line x1="18" y1="34" x2="102" y2="34" stroke="#60a5fa" stroke-width="2"/>
+            <circle cx="30" cy="26" r="2.8" fill="#ef4444"/>
+            <circle cx="40" cy="26" r="2.8" fill="#fde047"/>
+            <circle cx="50" cy="26" r="2.8" fill="#4ade80"/>
+            <rect x="28" y="44" width="28" height="24" rx="5" fill="#172554" stroke="#fde047" stroke-width="1.8"/>
+            <line x1="64" y1="48" x2="90" y2="48" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="64" y1="58" x2="84" y2="58" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">First Developer on a Live Corporate Platform: Royal Consultants</h2>
+        <p class="blog-excerpt">Building a commercial web platform on Base44 with Google Auth, OTP verification, a real-time Project Tracker, Admin CMS, and lessons from a 20-year corporate rebrand.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">Base44</span>
+          <span class="blog-stack-chip">Google Auth &amp; OTP</span>
+          <span class="blog-stack-chip">Admin CMS</span>
+        </div>
+        <a href="royal-consultants-first-dev.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 7. Nomad & Bella (Systems & Prototypes) -->
+    <article class="blog-card" data-category="systems-proto">
+      <div class="blog-banner blog-banner-agent">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">AI Agents &middot; Systems</span>
+          <span class="blog-read-time">6 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <ellipse cx="36" cy="28" rx="18" ry="7" fill="#0f172a" stroke="#34d399" stroke-width="2.2"/>
+            <path d="M18 28v26c0 3.9 8.1 7 18 7s18-3.1 18-7V28" fill="#0f172a" stroke="#34d399" stroke-width="2.2"/>
+            <path d="M18 41c0 3.9 8.1 7 18 7s18-3.1 18-7" stroke="#34d399" stroke-width="1.8"/>
+            <path d="M56 44h18" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="74" y="22" width="32" height="44" rx="7" fill="#0f172a" stroke="#fde047" stroke-width="2.2"/>
+            <path d="M90 32v12m-5-6h10" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="81" y="51" width="18" height="7" rx="3.5" fill="#16a34a"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">Persistent Memory &amp; Safe OS Control: Designing Nomad &amp; Bella</h2>
+        <p class="blog-excerpt">Inside a 4-layer SQLite + FTS5 companion memory architecture and the safety-gated state machines powering voice-driven Windows automation.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">SQLite + FTS5</span>
+          <span class="blog-stack-chip">Event Bus</span>
+          <span class="blog-stack-chip">State Machines</span>
+        </div>
+        <a href="nomad-bella-desktop-ai.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 8. MotionMouse (Systems & Prototypes) -->
+    <article class="blog-card" data-category="systems-proto">
+      <div class="blog-banner blog-banner-agent">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">Systems &middot; Android</span>
+          <span class="blog-read-time">4 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <rect x="20" y="18" width="26" height="58" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="2.3"/>
+            <circle cx="33" cy="67" r="2.5" fill="#fde047"/>
+            <path d="M50 47h22m0 0-5-5m5 5-5 5" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="76" y="26" width="28" height="40" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.3"/>
+            <path d="M84 40h12m-12 9h8" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">Phone as a PC Controller: Streaming Android Sensors Over ADB</h2>
+        <p class="blog-excerpt">Bridging Android Studio (Java), real-time motion telemetry, ADB logcat streaming, and Python desktop automation&mdash;and the bugs that taught me the most.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">Android Java</span>
+          <span class="blog-stack-chip">ADB Logcat</span>
+          <span class="blog-stack-chip">Python</span>
+        </div>
+        <a href="motionmouse-android-adb.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+    <!-- 9. Panacea & Plane Runner (Systems & Prototypes) -->
+    <article class="blog-card" data-category="systems-proto">
+      <div class="blog-banner blog-banner-proto">
+        <div class="blog-banner-grid" aria-hidden="true"></div>
+        <div class="blog-banner-top">
+          <span class="blog-cat-pill">Prototypes &middot; CV &amp; Godot</span>
+          <span class="blog-read-time">5 min read</span>
+        </div>
+        <div class="blog-banner-art" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <circle cx="38" cy="48" r="20" fill="#0f172a" stroke="#f472b6" stroke-width="2.3"/>
+            <circle cx="38" cy="48" r="8" fill="#1e1b4b" stroke="#38bdf8" stroke-width="2"/>
+            <polygon points="74,40 104,28 92,58 84,48" fill="#0f172a" stroke="#fde047" stroke-width="2.3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="blog-body">
+        <h2 class="blog-title">Learning by Prototyping: From ResNet-50 Mobile CV to a Godot Runner</h2>
+        <p class="blog-excerpt">What two completely different prototypes&mdash;Panacea (&ldquo;Snap, Spot, Stop&rdquo;) with TFLite and a Godot 2D plane runner&mdash;taught me about scoping, inference, and game loops.</p>
+        <div class="blog-stack-row">
+          <span class="blog-stack-chip">ResNet-50 / TFLite</span>
+          <span class="blog-stack-chip">Godot Engine</span>
+          <span class="blog-stack-chip">2D Loops</span>
+        </div>
+        <a href="panacea-plane-runner-prototypes.html" class="blog-read-btn" draggable="false">Read Article &rarr;</a>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer style="position: relative; z-index: 1;">
+  Sardar Fariss Hasan &copy; 2026 &nbsp;&middot;&nbsp; Built in the Arena &nbsp;&middot;&nbsp; All Trophies Reserved
+</footer>
+
+<script>
+  function filterHub(cat, btn) {
+    var buttons = document.querySelectorAll('.hub-filter-btn');
+    buttons.forEach(function (b) {
+      var active = b === btn;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    var cards = document.querySelectorAll('#hubGrid .blog-card');
+    cards.forEach(function (card) {
+      var match = cat === 'all' || card.getAttribute('data-category') === cat;
+      card.classList.toggle('is-hidden', !match);
+    });
+  }
+</script>
+</body>
+</html>
